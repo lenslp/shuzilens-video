@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "2.0.0",
+  "studio": "ShuziLens Video Studio",
+  "themes": [
+    {
+      "id": "fredtalk-clean",
+      "name": "极简白紫认知流"
+    },
+    {
+      "id": "dark-geek",
+      "name": "暗黑极客财经"
+    },
+    {
+      "id": "cream-pop",
+      "name": "奶油波普对比"
+    },
+    {
+      "id": "ink-pixel",
+      "name": "国风手绘/像素"
+    }
+  ],
+  "uses": [
+    {
+      "id": "hook",
+      "name": "开场/转场"
+    },
+    {
+      "id": "compare",
+      "name": "对比拆解"
+    },
+    {
+      "id": "data",
+      "name": "数据图表"
+    },
+    {
+      "id": "list",
+      "name": "清单对话"
+    },
+    {
+      "id": "diagram",
+      "name": "结构演进"
+    },
+    {
+      "id": "ui-demo",
+      "name": "实机界面"
+    },
+    {
+      "id": "gallery",
+      "name": "作品画廊"
+    },
+    {
+      "id": "terminal",
+      "name": "终端收口"
+    },
+    {
+      "id": "motion-fx",
+      "name": "高级运镜/特效"
+    }
+  ],
+  "items": [
+    {
+      "id": "SL-H01",
+      "title": "痛点划除 + 双端展示开场",
+      "file": "library/components/SL-H01-strike-dual.html",
+      "use": "hook",
+      "duration": 4.5,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "开场",
+        "痛点",
+        "删除线",
+        "双端"
+      ],
+      "description": "红线横向划除旧做法，下方同步弹出左右双端模块，全部文案与图片均由 props 注入。",
+      "propsSchema": [
+        "theme",
+        "pill",
+        "badText",
+        "goodText",
+        "leftLabel",
+        "rightLabel",
+        "leftImg",
+        "rightImg"
+      ]
+    },
+    {
+      "id": "SL-H03",
+      "title": "章节序号翻牌 + 标题揭示过渡",
+      "file": "library/components/SL-H03-chapter-flip.html",
+      "use": "hook",
+      "duration": 3.2,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "章节",
+        "翻牌",
+        "转场",
+        "序号"
+      ],
+      "description": "章节编号方块 3D 翻入后揭示章节主副标题，适合大段落切换。",
+      "propsSchema": [
+        "theme",
+        "chapterNum",
+        "chapterTag",
+        "chapterTitle",
+        "subTitle"
+      ]
+    },
+    {
+      "id": "SL-H04",
+      "title": "三词节奏砸屏 + 主标题落定",
+      "file": "library/components/SL-H04-keyword-slam.html",
+      "use": "hook",
+      "duration": 4.2,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "关键词",
+        "砸屏",
+        "开场",
+        "节奏"
+      ],
+      "description": "三个核心关键词方块按节拍依次砸入画面，随后落定主标题与副标题。",
+      "propsSchema": [
+        "theme",
+        "words",
+        "headline",
+        "subline"
+      ]
+    },
+    {
+      "id": "SL-C01",
+      "title": "新旧方案 / 价格对比双卡",
+      "file": "library/components/SL-C01-cost-compare.html",
+      "use": "compare",
+      "duration": 5.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "价格对比",
+        "免费开源",
+        "黑白双卡"
+      ],
+      "description": "左侧旧方案删除线对比右侧高亮新方案，底部胶囊输出核心结论。",
+      "propsSchema": [
+        "theme",
+        "badTag",
+        "badBig",
+        "badDesc",
+        "goodTag",
+        "goodBig",
+        "goodDesc",
+        "footText"
+      ]
+    },
+    {
+      "id": "SL-D01",
+      "title": "多维核心指标滚动跳表",
+      "file": "library/components/SL-D01-kpi-counter.html",
+      "use": "data",
+      "duration": 5.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "数据",
+        "数字滚动",
+        "KPI",
+        "指标"
+      ],
+      "description": "三张数据指标卡同时从 0 滚动到目标数值，支持小数、后缀与涨跌幅徽章。",
+      "propsSchema": [
+        "theme",
+        "title",
+        "metrics"
+      ]
+    },
+    {
+      "id": "SL-D02",
+      "title": "横向性能 / 效率对比条赛跑",
+      "file": "library/components/SL-D02-bar-race.html",
+      "use": "data",
+      "duration": 5.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "进度条",
+        "对比",
+        "性能",
+        "柱状图"
+      ],
+      "description": "横向进度条按比例平滑填充，高亮最优方案的领先幅度。",
+      "propsSchema": [
+        "theme",
+        "title",
+        "bars"
+      ]
+    },
+    {
+      "id": "SL-L01",
+      "title": "三行要点逐行点亮 + 箭头聚焦",
+      "file": "library/components/SL-L01-focus-rows.html",
+      "use": "list",
+      "duration": 5.5,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "要点",
+        "三行",
+        "聚焦",
+        "箭头"
+      ],
+      "description": "三行结论随口播节奏依次高亮并滑入指示箭头，其余行柔和退暗。",
+      "propsSchema": [
+        "theme",
+        "heading",
+        "rows"
+      ]
+    },
+    {
+      "id": "SL-L02",
+      "title": "纵向步骤胶囊清单逐项勾选",
+      "file": "library/components/SL-L02-step-checklist.html",
+      "use": "list",
+      "duration": 5.5,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "步骤",
+        "清单",
+        "流程",
+        "勾选"
+      ],
+      "description": "纵向胶囊列表依次入场并点亮序号圆标，适合讲解四步以内工作流。",
+      "propsSchema": [
+        "theme",
+        "chapterNum",
+        "chapterTitle",
+        "steps"
+      ]
+    },
+    {
+      "id": "SL-P01",
+      "title": "核心大数字展开为三路分支",
+      "file": "library/components/SL-P01-metric-branch.html",
+      "use": "diagram",
+      "duration": 5.5,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "数字",
+        "分支",
+        "架构",
+        "三列"
+      ],
+      "description": "顶部核心大数字胶囊先行定调，随后展开三列结构化能力卡片。",
+      "propsSchema": [
+        "theme",
+        "bigMetric",
+        "metricLabel",
+        "branches"
+      ]
+    },
+    {
+      "id": "SL-P05",
+      "title": "横向节点时间轴 / 演进路线",
+      "file": "library/components/SL-P05-timeline-flow.html",
+      "use": "diagram",
+      "duration": 5.5,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "时间轴",
+        "路线图",
+        "版本演进",
+        "里程碑"
+      ],
+      "description": "横向连线自左向右延伸，依次点亮四个里程碑圆点与卡片。",
+      "propsSchema": [
+        "theme",
+        "title",
+        "milestones"
+      ]
+    },
+    {
+      "id": "SL-U01",
+      "title": "纯净无框竖屏手机 + 重点说明",
+      "file": "library/components/SL-U01-clean-phone.html",
+      "use": "ui-demo",
+      "duration": 5.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "手机",
+        "iPhone",
+        "无紫框",
+        "1:1展示"
+      ],
+      "description": "裁净外边距的干净手机框 1:1 完整展示，右侧匹配大字说明，不强行放大裁切。",
+      "propsSchema": [
+        "theme",
+        "pill",
+        "title",
+        "highlight",
+        "subtitle",
+        "phoneImg"
+      ]
+    },
+    {
+      "id": "SL-T01",
+      "title": "终端安装命令 + 品牌收口",
+      "file": "library/components/SL-T01-terminal-cta.html",
+      "use": "terminal",
+      "duration": 7.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "终端",
+        "命令行",
+        "MIT",
+        "片尾",
+        "CTA"
+      ],
+      "description": "macOS 暗色终端展示单行安装命令，后半段平滑切换至可配置频道名称的片尾 CTA。",
+      "propsSchema": [
+        "theme",
+        "licensePill",
+        "command",
+        "subText",
+        "projectTag",
+        "ctaBrand",
+        "ctaSlogan"
+      ]
+    }
+  ]
+}

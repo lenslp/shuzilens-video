@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 260px; right: 260px; top: 150px; bottom: 140px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+    .item { display: flex; align-items: center; gap: 26px; padding: 26px 36px; border-radius: 999px; background: var(--sl-surface); box-shadow: var(--sl-shadow); opacity: 0; }
+    .badge { width: 54px; height: 54px; border-radius: 50%; background: var(--sl-surface-2); color: var(--sl-ink); font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .title { font-size: 34px; font-weight: 900; }
+    .desc { font-size: 26px; font-weight: 600; color: var(--sl-muted); margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-l02" data-composition-id="sl-l02" data-width="1920" data-height="1080" data-duration="5.5">
+    <div class="sl-chap"><span class="sl-chap-num" id="p-num"></span><span id="p-chap"></span></div>
+    <div class="wrap" id="l2-list"></div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      chapterNum: "1",
+      chapterTitle: "四步执行清单",
+      steps: [
+        { num: "1", title: "步骤一 · 输入准备", desc: "导入原始数据或文本" },
+        { num: "2", title: "步骤二 · 自动解析", desc: "提取关键结构与语义" },
+        { num: "3", title: "步骤三 · 质量核验", desc: "自动检查边界与冲突" },
+        { num: "4", title: "步骤四 · 成品导出", desc: "输出标准交付结果" }
+      ]
+    });
+    document.getElementById("p-num").textContent = p.chapterNum;
+    document.getElementById("p-chap").textContent = p.chapterTitle;
+    document.getElementById("l2-list").innerHTML = (p.steps || []).slice(0, 4).map((s, idx) => `
+      <div class="item" id="l2-i${idx}">
+        <div class="badge" id="l2-b${idx}">${s.num}</div>
+        <div class="title">${s.title}</div>
+        <div class="desc">${s.desc}</div>
+      </div>
+    `).join("");
+
+    SLKit.ensureTimeline("sl-l02", 5.5, (tl) => {
+      [0, 1, 2, 3].forEach((idx, i) => {
+        const t = 0.2 + i * 0.9;
+        tl.fromTo(`#l2-i${idx}`, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, t);
+        tl.to(`#l2-b${idx}`, { background: "var(--sl-accent)", color: "var(--sl-accent-ink)", scale: 1.08, duration: 0.25 }, t + 0.25);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    .num-box { width: 150px; height: 150px; border-radius: 36px; background: var(--sl-accent); color: var(--sl-accent-ink); font-size: 76px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: var(--sl-shadow); }
+    .tag { padding: 10px 28px; border-radius: 999px; background: var(--sl-surface); font-size: 24px; font-weight: 900; color: var(--sl-muted); letter-spacing: 0.08em; }
+    .title { font-size: 88px; font-weight: 900; letter-spacing: -0.03em; text-align: center; }
+    .sub { font-size: 32px; font-weight: 700; color: var(--sl-muted); }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-h03" data-composition-id="sl-h03" data-width="1920" data-height="1080" data-duration="3.2">
+    <div class="wrap">
+      <div class="num-box" id="h3-num"></div>
+      <div class="tag" id="h3-tag"></div>
+      <div class="title" id="h3-title"></div>
+      <div class="sub" id="h3-sub"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      chapterNum: "01",
+      chapterTag: "CHAPTER ONE",
+      chapterTitle: "核心原理拆解",
+      subTitle: "从底层架构看懂为什么更快"
+    });
+    document.getElementById("h3-num").textContent = p.chapterNum;
+    document.getElementById("h3-tag").textContent = p.chapterTag;
+    document.getElementById("h3-title").textContent = p.chapterTitle;
+    document.getElementById("h3-sub").textContent = p.subTitle;
+
+    SLKit.ensureTimeline("sl-h03", 3.2, (tl) => {
+      tl.fromTo("#h3-num", { rotationY: -90, scale: 0.7, opacity: 0 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0);
+      tl.fromTo(["#h3-tag", "#h3-title", "#h3-sub"], { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.14, ease: "power2.out" }, 0.25);
+    });
+  </script>
+</body>
+</html>

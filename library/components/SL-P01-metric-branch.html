@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 130px; right: 130px; top: 140px; bottom: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; }
+    .hero-num { padding: 24px 64px; border-radius: 999px; background: var(--sl-ink); color: var(--sl-bg); display: flex; align-items: baseline; gap: 22px; box-shadow: var(--sl-shadow); }
+    .big { font-size: 96px; font-weight: 900; color: var(--sl-accent); letter-spacing: -0.03em; }
+    .lbl { font-size: 36px; font-weight: 800; }
+    .grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .card { border-radius: var(--sl-radius); background: var(--sl-surface); padding: 40px 34px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--sl-shadow); opacity: 0; }
+    .tag { align-self: flex-start; padding: 6px 18px; border-radius: 999px; background: var(--sl-accent-soft); color: var(--sl-accent); font-size: 20px; font-weight: 900; }
+    .t { font-size: 38px; font-weight: 900; }
+    .d { font-size: 25px; font-weight: 600; color: var(--sl-muted); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-p01" data-composition-id="sl-p01" data-width="1920" data-height="1080" data-duration="5.5">
+    <div class="wrap">
+      <div class="hero-num" id="p1-hero"><span class="big" id="p-big"></span><span class="lbl" id="p-lbl"></span></div>
+      <div class="grid" id="p1-grid"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      bigMetric: "3 大模块",
+      metricLabel: "核心能力拆解",
+      branches: [
+        { tag: "BRANCH A", title: "输入层", desc: "支持多格式文档与媒体直入" },
+        { tag: "BRANCH B", title: "处理层", desc: "自动规划节奏与视觉样式" },
+        { tag: "BRANCH C", title: "输出层", desc: "一键导出高清成片与封面" }
+      ]
+    });
+    document.getElementById("p-big").textContent = p.bigMetric;
+    document.getElementById("p-lbl").textContent = p.metricLabel;
+    document.getElementById("p1-grid").innerHTML = (p.branches || []).slice(0, 3).map((b, idx) => `
+      <div class="card p1-c" id="p1-c${idx}">
+        <div class="tag">${b.tag}</div>
+        <div class="t">${b.title}</div>
+        <div class="d">${b.desc}</div>
+      </div>
+    `).join("");
+
+    SLKit.ensureTimeline("sl-p01", 5.5, (tl) => {
+      tl.fromTo("#p1-hero", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0);
+      tl.fromTo(".p1-c", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.35, ease: "power2.out" }, 0.8);
+    });
+  </script>
+</body>
+</html>

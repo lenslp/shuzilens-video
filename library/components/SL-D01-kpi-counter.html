@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 130px; right: 130px; top: 150px; bottom: 145px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+    .head { font-size: 54px; font-weight: 900; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .kpi { border-radius: var(--sl-radius); background: var(--sl-surface); padding: 48px 38px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--sl-shadow); opacity: 0; }
+    .kpi.dark { background: var(--sl-ink); color: var(--sl-bg); }
+    .num { font-size: 84px; font-weight: 900; color: var(--sl-accent); line-height: 1; }
+    .lbl { font-size: 32px; font-weight: 800; }
+    .delta { align-self: flex-start; padding: 6px 18px; border-radius: 999px; background: var(--sl-accent-soft); color: var(--sl-accent); font-size: 22px; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-d01" data-composition-id="sl-d01" data-width="1920" data-height="1080" data-duration="5.0">
+    <div class="wrap">
+      <div class="head" id="d1-head"></div>
+      <div class="grid" id="d1-grid"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      title: "核心实测数据一览",
+      metrics: [
+        { num: 30.6, suffix: "k", label: "GitHub Stars", delta: "↑ 开源热门" },
+        { num: 92, suffix: "%", label: "自动化率", delta: "省时 10 倍" },
+        { num: 4, suffix: "K", label: "最高输出规格", delta: "60fps 流畅" }
+      ]
+    });
+    document.getElementById("d1-head").textContent = p.title;
+    document.getElementById("d1-grid").innerHTML = (p.metrics || []).slice(0, 3).map((m, i) => `
+      <div class="kpi d1-k ${i === 1 ? 'dark' : ''}">
+        <div class="num"><span id="d1-n${i}">0</span>${m.suffix || ""}</div>
+        <div class="lbl">${m.label}</div>
+        <div class="delta">${m.delta}</div>
+      </div>
+    `).join("");
+
+    SLKit.ensureTimeline("sl-d01", 5.0, (tl) => {
+      tl.fromTo(".d1-k", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.25, ease: "power2.out" }, 0.1);
+      (p.metrics || []).slice(0, 3).forEach((m, i) => {
+        const obj = { val: 0 };
+        const isFloat = String(m.num).includes(".");
+        tl.to(obj, {
+          val: Number(m.num),
+          duration: 1.4,
+          ease: "power2.out",
+          onUpdate: () => {
+            document.getElementById(`d1-n${i}`).textContent = isFloat ? obj.val.toFixed(1) : Math.round(obj.val);
+          }
+        }, 0.4 + i * 0.2);
+      });
+    });
+  </script>
+</body>
+</html>

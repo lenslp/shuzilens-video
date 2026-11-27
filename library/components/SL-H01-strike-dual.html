@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .hook { position: absolute; left: 110px; right: 110px; top: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 28px; border-radius: 999px; background: var(--sl-ink); color: var(--sl-bg); font-size: 22px; font-weight: 800; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sl-accent); }
+    .headline { font-size: 68px; font-weight: 900; line-height: 1.18; letter-spacing: -0.025em; }
+    .hl { color: var(--sl-accent); }
+    .strike { position: relative; display: inline-block; color: var(--sl-muted); font-weight: 800; margin: 0 8px; }
+    .bar { position: absolute; left: -4px; right: -4px; top: 52%; height: 6px; border-radius: 999px; background: var(--sl-danger); transform: scaleX(0); transform-origin: left center; }
+    .stage { position: absolute; left: 140px; right: 140px; top: 310px; height: 560px; display: flex; align-items: center; justify-content: center; gap: 64px; }
+    .card-box { position: relative; border-radius: var(--sl-radius); background: var(--sl-surface); padding: 28px; box-shadow: var(--sl-shadow); display: flex; align-items: center; justify-content: center; }
+    .card-left { width: 520px; height: 460px; transform: rotate(-2deg); }
+    .card-right { width: 660px; height: 460px; background: var(--sl-ink); color: var(--sl-bg); transform: rotate(2deg); }
+    .mock-ui { width: 100%; height: 100%; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; }
+    .mock-ui img { width: 100%; height: 100%; object-fit: contain; }
+    .plus { width: 80px; height: 80px; border-radius: 50%; background: var(--sl-ink); color: var(--sl-bg); font-size: 44px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 6px solid var(--sl-bg); box-shadow: var(--sl-shadow); flex-shrink: 0; }
+    .tag-float { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); padding: 12px 30px; border-radius: 999px; background: var(--sl-ink); color: var(--sl-bg); font-size: 26px; font-weight: 900; white-space: nowrap; box-shadow: var(--sl-shadow); }
+    .card-right .tag-float { background: var(--sl-accent); color: var(--sl-accent-ink); }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-h01" data-composition-id="sl-h01" data-width="1920" data-height="1080" data-duration="4.5">
+    <div class="hook" id="h-head">
+      <div class="pill"><span class="dot"></span><span id="p-pill"></span></div>
+      <div class="headline">
+        <span class="strike"><span id="p-bad"></span><span class="bar" id="h-bar"></span></span><br />
+        不如直接用 <span class="hl" id="p-good"></span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="card-box card-left" id="h-left">
+        <div class="mock-ui" id="h-left-ui"></div>
+        <div class="tag-float" id="p-ltag"></div>
+      </div>
+      <div class="plus" id="h-plus">+</div>
+      <div class="card-box card-right" id="h-right">
+        <div class="mock-ui" id="h-right-ui"></div>
+        <div class="tag-float" id="p-rtag"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      pill: "效率工作流 · 核心痛点",
+      badText: "传统低效重复做法",
+      goodText: "自动化工具组合",
+      leftLabel: "01 工具 A",
+      rightLabel: "02 工具 B",
+      leftImg: "",
+      rightImg: ""
+    });
+    document.getElementById("p-pill").textContent = p.pill;
+    document.getElementById("p-bad").textContent = p.badText;
+    document.getElementById("p-good").textContent = p.goodText;
+    document.getElementById("p-ltag").textContent = p.leftLabel;
+    document.getElementById("p-rtag").textContent = p.rightLabel;
+    document.getElementById("h-left-ui").innerHTML = p.leftImg ? `<img src="${p.leftImg}"/>` : `<div style="font-size:32px;font-weight:900;opacity:0.45;">MODULE A</div>`;
+    document.getElementById("h-right-ui").innerHTML = p.rightImg ? `<img src="${p.rightImg}"/>` : `<div style="font-size:32px;font-weight:900;opacity:0.55;">MODULE B</div>`;
+
+    SLKit.ensureTimeline("sl-h01", 4.5, (tl) => {
+      tl.fromTo("#h-head", { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo("#h-left", { y: 26, opacity: 0, rotation: -4 }, { y: 0, opacity: 1, rotation: -2, duration: 0.45, ease: "back.out(1.4)" }, 0.15);
+      tl.fromTo("#h-right", { y: 26, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 2, duration: 0.45, ease: "back.out(1.4)" }, 0.25);
+      tl.fromTo("#h-plus", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.4);
+      tl.to("#h-bar", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.9);
+    });
+  </script>
+</body>
+</html>

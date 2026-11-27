@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 160px; right: 160px; top: 140px; bottom: 140px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+    .head { font-size: 52px; font-weight: 900; }
+    .list { display: flex; flex-direction: column; gap: 28px; padding: 44px 48px; border-radius: var(--sl-radius); background: var(--sl-surface); box-shadow: var(--sl-shadow); }
+    .row { display: flex; flex-direction: column; gap: 10px; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; }
+    .name { font-size: 32px; font-weight: 900; }
+    .val { font-size: 28px; font-weight: 900; color: var(--sl-accent); }
+    .track { height: 24px; border-radius: 999px; background: var(--sl-surface-2); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: var(--sl-ink); transform: scaleX(0); transform-origin: left center; }
+    .fill.hl { background: var(--sl-accent); }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-d02" data-composition-id="sl-d02" data-width="1920" data-height="1080" data-duration="5.0">
+    <div class="wrap">
+      <div class="head" id="d2-head"></div>
+      <div class="list" id="d2-list"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      title: "横向性能 / 效率对比",
+      bars: [
+        { label: "自动化方案", valueText: "96% · 12 分钟", pct: 96, highlight: true },
+        { label: "半自动脚本", valueText: "64% · 45 分钟", pct: 64, highlight: false },
+        { label: "纯手动操作", valueText: "28% · 4 小时", pct: 28, highlight: false }
+      ]
+    });
+    document.getElementById("d2-head").textContent = p.title;
+    document.getElementById("d2-list").innerHTML = (p.bars || []).slice(0, 4).map((b, i) => `
+      <div class="row">
+        <div class="top"><span class="name">${b.label}</span><span class="val">${b.valueText}</span></div>
+        <div class="track"><div class="fill d2-f ${b.highlight ? 'hl' : ''}" id="d2-f${i}" style="width:${b.pct}%"></div></div>
+      </div>
+    `).join("");
+
+    SLKit.ensureTimeline("sl-d02", 5.0, (tl) => {
+      tl.fromTo(".d2-f", { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.25, ease: "power3.out" }, 0.2);
+    });
+  </script>
+</body>
+</html>

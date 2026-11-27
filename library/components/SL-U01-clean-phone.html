@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 130px; right: 130px; top: 110px; bottom: 130px; display: flex; align-items: center; justify-content: center; gap: 84px; }
+    .phone-frame { height: 740px; width: 360px; border-radius: 50px; background: var(--sl-ink); padding: 14px; box-shadow: var(--sl-shadow); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .phone-screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .phone-screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .callout { display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
+    .pill { display: inline-flex; align-self: flex-start; padding: 12px 28px; border-radius: 999px; background: var(--sl-ink); color: var(--sl-bg); font-size: 26px; font-weight: 900; }
+    .title { font-size: 72px; font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; }
+    .title em { font-style: normal; color: var(--sl-accent); }
+    .sub { font-size: 32px; font-weight: 700; color: var(--sl-muted); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-u01" data-composition-id="sl-u01" data-width="1920" data-height="1080" data-duration="5.0">
+    <div class="wrap">
+      <div class="phone-frame" id="u-phone">
+        <div class="phone-screen" id="u-screen"></div>
+      </div>
+      <div class="callout" id="u-text">
+        <div class="pill" id="p-pill"></div>
+        <div class="title"><span id="p-title"></span> <em id="p-hl"></em></div>
+        <div class="sub" id="p-sub"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      pill: "01 · 移动端纯净展示",
+      title: "核心能力",
+      highlight: "清晰直出",
+      subtitle: "裁净多余边框与背景杂色，保持 1:1 完整可读，不强行放大裁切",
+      phoneImg: ""
+    });
+    document.getElementById("p-pill").textContent = p.pill;
+    document.getElementById("p-title").textContent = p.title;
+    document.getElementById("p-hl").textContent = p.highlight;
+    document.getElementById("p-sub").textContent = p.subtitle;
+    document.getElementById("u-screen").innerHTML = p.phoneImg
+      ? `<img src="${p.phoneImg}"/>`
+      : `<div style="width:82%;height:26px;border-radius:8px;background:#e2e8f0;"></div><div style="width:82%;height:140px;border-radius:16px;background:var(--sl-accent-soft);"></div><div style="width:82%;height:140px;border-radius:16px;background:#f1f5f9;"></div>`;
+
+    SLKit.ensureTimeline("sl-u01", 5.0, (tl) => {
+      tl.fromTo("#u-phone", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+      tl.fromTo("#u-text", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.25);
+    });
+  </script>
+</body>
+</html>

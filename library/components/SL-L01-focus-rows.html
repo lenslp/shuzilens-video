@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; left: 160px; right: 160px; top: 150px; bottom: 150px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    .head { font-size: 52px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .row { display: flex; align-items: center; gap: 28px; padding: 30px 38px; border-radius: var(--sl-radius); background: var(--sl-surface); opacity: 0.32; }
+    .arrow { font-size: 38px; font-weight: 900; color: var(--sl-accent); transform: translateX(-14px); opacity: 0; flex-shrink: 0; }
+    .tag { padding: 8px 20px; border-radius: 999px; background: var(--sl-accent-soft); color: var(--sl-accent); font-size: 22px; font-weight: 900; flex-shrink: 0; }
+    .txt { font-size: 36px; font-weight: 900; }
+    .sub { font-size: 26px; font-weight: 600; color: var(--sl-muted); margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-l01" data-composition-id="sl-l01" data-width="1920" data-height="1080" data-duration="5.5">
+    <div class="wrap">
+      <div class="head" id="p-head"></div>
+      <div id="l1-rows" style="display:flex;flex-direction:column;gap:22px;"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      heading: "三个核心要点",
+      rows: [
+        { tag: "01", title: "第一项重点结论", sub: "补充说明细节 A" },
+        { tag: "02", title: "第二项重点结论", sub: "补充说明细节 B" },
+        { tag: "03", title: "第三项重点结论", sub: "补充说明细节 C" }
+      ]
+    });
+    document.getElementById("p-head").textContent = p.heading;
+    document.getElementById("l1-rows").innerHTML = (p.rows || []).slice(0, 3).map((r, idx) => `
+      <div class="row" id="l1-r${idx}">
+        <span class="arrow" id="l1-a${idx}">→</span>
+        <span class="tag">${r.tag}</span>
+        <span class="txt">${r.title}</span>
+        <span class="sub">${r.sub}</span>
+      </div>
+    `).join("");
+
+    SLKit.ensureTimeline("sl-l01", 5.5, (tl) => {
+      [0, 1, 2].forEach((idx, i) => {
+        const t = 0.2 + i * 1.55;
+        tl.to(`#l1-r${idx}`, { opacity: 1, x: 10, boxShadow: "0 20px 50px rgba(20,20,22,0.10)", duration: 0.35 }, t);
+        tl.to(`#l1-a${idx}`, { opacity: 1, x: 0, duration: 0.3 }, t);
+        if (idx > 0) {
+          tl.to(`#l1-r${idx - 1}`, { opacity: 0.38, x: 0, boxShadow: "none", duration: 0.3 }, t);
+          tl.to(`#l1-a${idx - 1}`, { opacity: 0, duration: 0.25 }, t);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Assemble a multi-scene HyperFrames episode project from a storyboard JSON & SL-* components."""
+import argparse
+import json
+import shutil
+from pathlib import Path
+from catalog import load_merged_items
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Scaffold a HyperFrames episode from storyboard JSON")
+    parser.add_argument("--storyboard", required=True, help="Path to storyboard JSON")
+    parser.add_argument("--out-dir", required=True, help="Target HyperFrames episode directory")
+    args = parser.parse_args()
+
+    sb = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
+    out_dir = Path(args.out_dir).resolve()
+    (out_dir / "compositions").mkdir(parents=True, exist_ok=True)
+    (out_dir / "assets" / "kit").mkdir(parents=True, exist_ok=True)
+    (out_dir / "renders").mkdir(parents=True, exist_ok=True)
+
+    # Copy shared kit into episode so it is self-contained & editable
+    for name in ("tokens.css", "props.js", "gsap.min.js"):
+        shutil.copy2(ROOT_DIR / "library" / "kit" / name, out_dir / "assets" / "kit" / name)
+
+    catalog = {i["id"]: i for i in load_merged_items()}
+
+    theme = sb.get("theme", "fredtalk-clean")
+    title = sb.get("title", "ShuziLens Episode")
+    brand = sb.get("brand", "数字Lens")
+    badge = sb.get("badge", "AI")
+
+    scenes = sb.get("scenes", [])
+    cursor = 0.0
+    scene_divs = []
+    audio_tags = []
+    caption_divs = []
+    caption_cues = []
+
+    for idx, sc in enumerate(scenes, 1):
+        sid = sc.get("id", f"scene-{idx:02d}")
+        comp_id = sc["component"]
+        if comp_id not in catalog:
+            raise SystemExit(f"Unknown component id: {comp_id}")
+        comp_meta = catalog[comp_id]
+        dur = float(sc.get("duration", comp_meta.get("duration", 5.0)))
+        props = dict(sc.get("props", {}))
+        props["theme"] = theme
+
+        # Read source component HTML and rewrite kit paths + inject scene props cleanly
+        raw_html = (ROOT_DIR / comp_meta["file"]).read_text(encoding="utf-8")
+        raw_html = raw_html.replace("../kit/", "assets/kit/")
+        raw_html = raw_html.replace('class="sl-stage" ', '')
+        inject = f"<script>window.__SL_PROPS__ = {json.dumps(props, ensure_ascii=False)};</script>\n</head>"
+        raw_html = raw_html.replace("</head>", inject)
+
+        comp_file = out_dir / "compositions" / f"{sid}.html"
+        comp_file.write_text(raw_html, encoding="utf-8")
+
+        scene_divs.append(
+            f'      <div id="{sid}" class="clip" data-composition-id="{comp_id.lower()}" '
+            f'data-composition-src="compositions/{sid}.html" data-start="{cursor:.2f}" '
+            f'data-duration="{dur:.2f}" data-track-index="0" data-track-kind="graphics" '
+            f'data-width="1920" data-height="1080"></div>'
+        )
+        if sc.get("vo"):
+            audio_tags.append(
+                f'      <audio id="vo-{idx:02d}" class="clip" src="{sc["vo"]}" '
+                f'data-start="{cursor + 0.2:.2f}" data-duration="{max(0.5, dur - 0.3):.2f}" '
+                f'data-track-index="2" data-volume="1.08"></audio>'
+            )
+        if sc.get("caption"):
+            cid = f"cap-{idx:02d}"
+            caption_divs.append(f'      <div class="cap-line" id="{cid}">{sc["caption"]}</div>')
+            caption_cues.append([f"#{cid}", round(cursor + 0.2, 2), round(cursor + dur - 0.15, 2)])
+
+        cursor += dur
+
+    total_dur = round(cursor, 2)
+
+    captions_html = f"""<template>
+  <style>
+    #captions {{ position: absolute; inset: 0; pointer-events: none; font-family: "Inter", sans-serif; }}
+    #cap-bar {{ position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 1620px; display: flex; justify-content: center; }}
+    .cap-line {{ position: absolute; bottom: 0; white-space: nowrap; padding: 12px 32px; border-radius: 12px; background: #0d0d10; color: #ffffff; font-size: 36px; font-weight: 800; font-style: italic; box-shadow: 0 12px 28px rgba(0,0,0,0.32); opacity: 0; }}
+    .wm {{ position: absolute; right: 48px; top: 40px; font-size: 26px; font-weight: 900; font-style: italic; border-bottom: 3px solid #f59e0b; padding-bottom: 4px; display: inline-flex; gap: 10px; align-items: center; }}
+    .wm span {{ padding: 2px 9px; border-radius: 6px; background: #4338ca; color: #fff; font-size: 16px; font-style: normal; }}
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="1920" data-height="1080" data-duration="{total_dur}">
+    <div class="wm">{brand} <span>{badge}</span></div>
+    <div id="cap-bar">
+{chr(10).join(caption_divs)}
+    </div>
+  </div>
+  <script>
+    (() => {{
+      const cues = {json.dumps(caption_cues)};
+      const tl = gsap.timeline({{ paused: true }});
+      cues.forEach(([sel, s, e]) => {{ tl.set(sel, {{ opacity: 1 }}, s); tl.set(sel, {{ opacity: 0 }}, e); }});
+      window.__timelines["captions"] = tl;
+    }})();
+  </script>
+</template>
+"""
+    (out_dir / "compositions" / "captions.html").write_text(captions_html, encoding="utf-8")
+
+    index_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>{title}</title>
+  <script src="assets/kit/gsap.min.js"></script>
+</head>
+<body style="margin:0;width:1920px;height:1080px;overflow:hidden;">
+  <div id="main" data-composition-id="main" data-start="0" data-duration="{total_dur}" data-width="1920" data-height="1080" data-fps="30">
+{chr(10).join(scene_divs)}
+      <div id="captions-layer" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{total_dur}" data-track-index="1" data-track-kind="captions" data-width="1920" data-height="1080"></div>
+{chr(10).join(audio_tags)}
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {{}};
+    window.__timelines["main"] = gsap.timeline({{ paused: true }});
+  </script>
+</body>
+</html>
+"""
+    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
+    print(f"Assembled HyperFrames episode ({len(scenes)} scenes, {total_dur}s) -> {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding-bottom: 50px; }
+    .pill { padding: 12px 32px; border-radius: 999px; background: var(--sl-accent-soft); color: var(--sl-accent); font-size: 28px; font-weight: 900; }
+    .term { width: 1260px; border-radius: var(--sl-radius); background: #141416; color: #ffffff; padding: 40px 48px; box-shadow: var(--sl-shadow); display: flex; flex-direction: column; gap: 22px; }
+    .dots { display: flex; gap: 12px; }
+    .dot { width: 16px; height: 16px; border-radius: 50%; }
+    .cmd { font-family: "SF Mono", Menlo, monospace; font-size: 40px; font-weight: 800; color: #a78bfa; }
+    .sub { font-size: 28px; font-weight: 700; color: #a1a1aa; }
+    .cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; opacity: 0; }
+    .cta-tag { padding: 12px 32px; border-radius: 999px; background: var(--sl-surface); font-size: 28px; font-weight: 800; color: var(--sl-muted); }
+    .cta-main { padding: 28px 66px; border-radius: 999px; background: var(--sl-ink); color: var(--sl-bg); font-size: 62px; font-weight: 900; box-shadow: var(--sl-shadow); }
+    .cta-main em { font-style: normal; color: var(--sl-accent); }
+    .cta-slogan { font-size: 30px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-t01" data-composition-id="sl-t01" data-width="1920" data-height="1080" data-duration="7.0">
+    <div class="wrap" id="t-term-wrap">
+      <div class="pill" id="p-pill"></div>
+      <div class="term">
+        <div class="dots"><div class="dot" style="background:#ef4444"></div><div class="dot" style="background:#f59e0b"></div><div class="dot" style="background:#22c55e"></div></div>
+        <div class="cmd" id="p-cmd"></div>
+        <div class="sub" id="p-sub"></div>
+      </div>
+    </div>
+    <div class="cta" id="t-cta-wrap">
+      <div class="cta-tag" id="p-proj"></div>
+      <div class="cta-main">关注 <em id="p-brand"></em></div>
+      <div class="cta-slogan" id="p-slogan"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      licensePill: "MIT 开源协议 · 免费使用",
+      command: "$ npx skills add owner/repo",
+      subText: "支持主流编程 Agent 与自动化工作流",
+      projectTag: "开源项目 · owner / repo",
+      ctaBrand: "你的频道名称",
+      ctaSlogan: "每期分享一个实用工具"
+    });
+    document.getElementById("p-pill").textContent = p.licensePill;
+    document.getElementById("p-cmd").textContent = p.command;
+    document.getElementById("p-sub").textContent = p.subText;
+    document.getElementById("p-proj").textContent = p.projectTag;
+    document.getElementById("p-brand").textContent = p.ctaBrand;
+    document.getElementById("p-slogan").textContent = p.ctaSlogan;
+
+    SLKit.ensureTimeline("sl-t01", 7.0, (tl) => {
+      tl.fromTo("#t-term-wrap", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.to("#t-term-wrap", { opacity: 0, scale: 0.96, duration: 0.28 }, 3.4);
+      tl.fromTo("#t-cta-wrap", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 3.7);
+    });
+  </script>
+</body>
+</html>
