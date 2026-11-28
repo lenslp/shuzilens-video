@@ -5,68 +5,90 @@
 **一句话跑通你的 4K 商业级动效视频生产线**  
 从 `4 小时` 手动剪辑，变成 `20 分钟` 导演确认 —— 专为 AI 编程智能体（Claude Code / Codex / Cursor / Antigravity）打造。
 
-[![Live Studio](https://img.shields.io/badge/在线体验_39_类实机组件-shuzilens.cn-7c6cf6?style=for-the-badge)](https://shuzilens.cn)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![4K Output](https://img.shields.io/badge/Render-4K_30fps_HyperFrames-111113?style=for-the-badge)](https://shuzilens.cn/#showcase)
+[![Live Studio](https://img.shields.io/badge/在线体验_39_类动效组件-shuzilens.cn-7c6cf6?style=for-the-badge)](https://shuzilens.cn/components)
+[![Digital Toolbox](https://img.shields.io/badge/数字工具箱-36_款往期神器-10b981?style=for-the-badge)](https://shuzilens.cn/toolbox)
+[![Pro Edition](https://img.shields.io/badge/Pro_扩展包-解锁全部_39+_组件-f59e0b?style=for-the-badge)](https://shuzilens.cn/pro)
+[![License: MIT](https://img.shields.io/badge/License-MIT-111113?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-[🌐 官网在线试玩（39 类组件全量预览）](https://shuzilens.cn) · [⚡ 快速安装](#-快速安装) · [🧩 开源 vs Pro 对比](#-开源基础版-vs-pro-扩展包)
+[🌐 官网在线体验](https://shuzilens.cn) · [🎞️ 动效预览](#-实机成片动效预览) · [⚡ 快速安装](#-30-秒安装与使用) · [🧩 开源 vs Pro](#-开源基础版-vs-pro-扩展包)
 
 </div>
 
 ---
 
-## ✨ 实机效果展示（4K 成片 · 多主题 · 双比例封面）
+## 🎞️ 实机成片动效预览
+
+> 以下画面**全部由本工作流通过 HTML/GSAP 代码直接渲染为 4K 30fps 成片**，非传统 AE 手工关键帧：
 
 <p align="center">
-  <img src="./assets/showcase-4k.webp" alt="4K 动效成片实拍预览" width="88%" />
+  <img src="./assets/demo-shotcraft.gif" alt="ShuziLens 4K 动效开场与多镜头转场演示" width="88%" />
 </p>
 
-### 1. 同套组件，多主题一键切换
-| 极简白紫认知流（默认开源主题） | 黑曜流金影视风（Pro 主题质感） |
+| 暗夜故事板动态演示（`OpenMotion` 案例） | 极简白紫实机界面快切（`Echo-Loop` 案例） |
 | :---: | :---: |
-| <img src="./assets/theme-white.jpg" alt="极简白紫风格预览" width="100%" /> | <img src="./assets/theme-obsidian.jpg" alt="黑曜流金风格预览" width="100%" /> |
+| <img src="./assets/demo-openmotion.gif" alt="OpenMotion 动效演示" width="100%" /> | <img src="./assets/demo-echoloop.gif" alt="Echo-Loop 实机界面快切" width="100%" /> |
 
-### 2. 自动产出 4:3（B站/YouTube）& 3:4（小红书/抖音）双比例封面
-| 4:3 横版封面 | 3:4 竖版封面 |
-| :---: | :---: |
-| <img src="./assets/cover-4x3.webp" alt="4:3 横版封面" width="420" /> | <img src="./assets/cover-3x4.webp" alt="3:4 竖版封面" width="260" /> |
-
-> 👉 前往官网 **[shuzilens.cn](https://shuzilens.cn)** 可直接在线交互播放全部 **39 类实机组件**、拖动时间轴与实时切换主题。
+<p align="center">
+  👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>39 类动效组件</b>、拖动时间轴与实时切换主题
+</p>
 
 ---
 
-## 🚀 核心工作流：三道确认门闭环（4h → 20m）
+## 🎨 同套组件多主题换肤 × 双比例封面
 
-不再自己一帧一帧调关键帧。你只负责像导演一样把关 **3 个核心节点**，其余全部由 Skill 自动完成：
+### 1. 一键切换主题风格
+| 极简白紫认知流（开源默认） | 黑曜流金影视风（Pro 主题质感） |
+| :---: | :---: |
+| <img src="./assets/theme-white.jpg" alt="极简白紫风格" width="100%" /> | <img src="./assets/theme-obsidian.jpg" alt="黑曜流金风格" width="100%" /> |
 
-1. **门 1 · 选题核实与逐句动作表**：自动抓取产品资料，生成口播稿与「对象 → 变化 → 交接」分镜表，你只需审稿拍板。
-2. **门 2 · 风格效果图定调**：先用真实素材渲染差异化静帧预览，选定视觉方向后再写全片动画，彻底避免返工。
-3. **门 3 · 自动配音 + BGM 闪避 + 4K 质检交付**：
-   - 支持 **多引擎 TTS**（有 `DOUBAO_TTS_API_KEY` / `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` / `MINIMAX_API_KEY` 走收费引擎；无 Key 自动降级免费 `edge-tts` / `say` 兜底）；
-   - 按停顿自动反推时间轴并对 BGM 进行 **自动闪避压低**；
-   - 执行 `hyperframes lint` + **抽帧三问自检** + 混音峰值校验（`< -1.0 dB`）后渲染 **4K MP4**。
+### 2. 自动产出 `4:3`（B站/YouTube）& `3:4`（小红书/抖音）双比例封面
+| `4:3` 横版封面 | `3:4` 竖版封面 |
+| :---: | :---: |
+| <img src="./assets/cover-4x3.webp" alt="4:3 横版封面" width="400" /> | <img src="./assets/cover-3x4.webp" alt="3:4 竖版封面" width="240" /> |
 
 ---
 
-## ⚡ 快速安装
+## 🔁 核心工作流：三道确认门闭环（4h → 20m）
 
-### 方式一：一句话让你的 AI Agent 安装（推荐）
+```mermaid
+flowchart LR
+  A["给选题 / 产品链接"] --> B["门 1：核实事实 + 逐句动作表"]
+  B --> C["门 2：渲染差异化风格静帧"]
+  C --> D["AI 自动配音 + BGM 闪避 + 组件拼装"]
+  D --> E["门 3：抽帧三问自检 + 4K MP4 导出"]
+  E --> F["3:4 / 4:3 双封面 + 发布包"]
+```
+
+- **门 1 · 选题核实与逐句动作表**：自动抓取产品资料，生成口播稿与「对象 → 变化 → 交接」分镜表，你只需审稿拍板。
+- **门 2 · 风格效果图定调**：先用真实素材渲染静帧预览，选定视觉方向后再写全片动画，彻底避免返工。
+- **门 3 · 配音闪避与 4K 质检交付**：
+  - 支持 **多引擎 TTS**（有 `DOUBAO_TTS_API_KEY` / `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` / `MINIMAX_API_KEY` 走收费引擎；无 Key 自动降级免费 `edge-tts` / `say` 兜底）；
+  - 按停顿自动反推时间轴并对 BGM 进行 **自动闪避压低**；
+  - 执行 `hyperframes lint` + **抽帧三问自检** + 混音峰值校验（`< -1.0 dB`）后渲染 **4K MP4**。
+
+---
+
+## ⚡ 30 秒安装与使用
+
+### 方式一：一句话让 AI Agent 自动安装（推荐）
 直接把下面这句话发给 **Claude Code / Codex / Cursor / Antigravity**：
 ```text
 帮我安装 https://github.com/lenslp/shuzilens-video 作为 shuzilens-video Skill
 ```
 
-### 方式二：手动克隆到全局 Skills 目录
+### 方式二：手动克隆到本地 Skills 目录
 ```bash
 git clone https://github.com/lenslp/shuzilens-video.git ~/.gemini/config/skills/shuzilens-video
 ```
 *(若使用 Claude Code / Cursor，放到对应 `.claude/skills/` 或 `.cursor/skills/` 目录即可)*
 
 ### 装好后怎么用？
-在任意产品目录或对话中直接说：
+在任意项目目录或对话中直接说：
 > **「用 shuzilens-video 给这个产品做一期 4K 介绍视频」**
 
-常用检索与拼装命令：
+<details>
+<summary>常用脚本命令（检索组件 / 一键拼装工程）</summary>
+
 ```bash
 # 按用途或关键词检索组件
 python3 ./scripts/catalog.py --use hook
@@ -76,11 +98,13 @@ python3 ./scripts/catalog.py --query "对比"
 python3 ./scripts/assemble.py --storyboard storyboard.json --out-dir ./episode-01
 ```
 
+</details>
+
 ---
 
 ## 🧩 开源基础版 vs Pro 扩展包
 
-本仓库遵循 **MIT 协议开源**，已包含完整工作流引擎与 **12 类基础实机组件**（覆盖开场、对比、数据、清单、演进、实机界面与终端收口），可直接跑通全流程出片。
+本仓库遵循 **MIT 协议开源**，包含完整三门闭环工作流与 **12 类基础实机组件**，可直接跑通全流程出片。
 
 | 能力维度 | 开源基础版（本仓库） | Pro 扩展包（`shuzilens-video-pro`） |
 | :--- | :--- | :--- |
@@ -91,7 +115,7 @@ python3 ./scripts/assemble.py --storyboard storyboard.json --out-dir ./episode-0
 | **双比例封面 & 持续上新** | ✅ 基础流程 | ✅ 全套爆款风格 + 持续新增组件 + 专属微信群 |
 
 ### 如何解锁 Pro 扩展包？
-1. 在官网 **[shuzilens.cn/#pricing](https://shuzilens.cn/#pricing)** 扫码添加作者微信（备注 `Pro 扩展包`）获取官方 `shuzilens-video-pro.zip`。
+1. 前往官网 **[shuzilens.cn/pro](https://shuzilens.cn/pro)** 扫码添加作者微信（备注 `Pro 扩展包`）获取官方 `shuzilens-video-pro.zip`。
 2. 在本仓库目录下执行一条命令即可离线合并解锁全部 39+ 类组件：
 ```bash
 python3 ./scripts/import_pro.py --zip /path/to/shuzilens-video-pro.zip
@@ -102,7 +126,7 @@ python3 ./scripts/import_pro.py --zip /path/to/shuzilens-video-pro.zip
 
 <div align="center">
 
-**觉得好用的话，欢迎点个 ⭐️ Star 支持一下！**  
-官网在线组件库：**[https://shuzilens.cn](https://shuzilens.cn)**
+**觉得有帮助的话，欢迎点个 ⭐️ Star 支持一下！**  
+🌐 官网：**[shuzilens.cn](https://shuzilens.cn)** · 🧰 工具箱：**[shuzilens.cn/toolbox](https://shuzilens.cn/toolbox)** · 💎 Pro 版：**[shuzilens.cn/pro](https://shuzilens.cn/pro)**
 
 </div>
