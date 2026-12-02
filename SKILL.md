@@ -42,7 +42,7 @@ description: >-
 ## 第二阶段：视觉风格效果图与组件选型（门 2）
 
 1. **组件是武器库，不是填空模板**：
-   - 运行 `python3 ./scripts/catalog.py --use <use> --query "<对象与动作>"` 从 [39 类原创参数化组件](./library/catalog.json) 检索起点；
+   - 运行 `python3 ./scripts/catalog.py --use <use> --query "<对象与动作>"` 从 [原创参数化组件库](./library/catalog.json) 检索**前 3 个候选**，并按 [paired-examples.md](./references/paired-examples.md) 写出淘汰理由后再定型，严禁直接退化成纯大字页或机械三栏灰卡；
    - **禁止每期机械套固定顺序或填空模板**：常规段落可直接通过 `SLKit` 注入参数复用，核心重磅段落必须按本期口播内容拆解或重写场景（调整布局、时序或组合多个动作）。
 2. **渲染高清静帧预览**：详见 [visual-styles.md](./references/visual-styles.md)，输出 **2~4 套差异化效果图**（可用 `python3 ./scripts/audit_components.py` 批量校验组件状态），确认方向后再推进整片。
 
@@ -77,7 +77,8 @@ description: >-
      3. 主体对象是否干净利落（无多余紫框/双层边框，无莫名裁切，**高亮框与截图目标严丝合缝对齐**）？
 2. **正式渲染与校验**：
    - 使用 `hyperframes render . --resolution=landscape-4k`（或 `portrait-4k` / `1080p`）`--quality=looks` 导出 MP4；
-   - 用 `ffprobe` 核实分辨率/帧率/时长，用 `ffmpeg -af volumedetect` 核实混音峰值（`< -1.0 dB`）；
+   - 运行 `python3 ./scripts/readability_audit.py --video <out.mp4>` 执行 macOS Vision OCR 可读性硬检（拦截连续 `≥ 3s` 小字不可读画面）；
+   - 运行 `python3 ./scripts/loudness.py <out.mp4>` 核实综合响度（`≥ -10.5 LUFS`）与真峰值（`≤ -1.0 dBTP`），并用 `ffprobe` 核实分辨率/帧率/时长；
    - 输出至目标目录并核对 `SHA-256`，从**最终 MP4** 中抽帧并用 `read_file` 复核画面。
 
 ### Step 5（按需）：导出双比例封面与发布文案

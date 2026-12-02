@@ -379,6 +379,35 @@
         "ctaBrand",
         "ctaSlogan"
       ]
+    },
+    {
+      "id": "SL-H08",
+      "title": "微斜素材墙 + 居中大字钩子",
+      "file": "library/components/SL-H08-video-wall-hook.html",
+      "use": "hook",
+      "duration": 8.0,
+      "themes": [
+        "fredtalk-clean",
+        "dark-geek",
+        "cream-pop",
+        "ink-pixel"
+      ],
+      "tags": [
+        "开场",
+        "素材墙",
+        "钩子",
+        "3D倾斜",
+        "FredTalk风格"
+      ],
+      "description": "6宫格微斜真实视频/卡片素材墙打底，居中超大双色主标题与三枚高亮胶囊标签，适配4套主题。",
+      "propsSchema": [
+        "theme",
+        "lead",
+        "titleLeft",
+        "titleHighlight",
+        "badges",
+        "tiles"
+      ]
     }
   ]
 }

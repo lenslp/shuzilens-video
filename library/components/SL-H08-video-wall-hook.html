@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script src="../kit/gsap.min.js"></script>
+  <script src="../kit/props.js"></script>
+  <style>
+    .wall {
+      position: absolute;
+      inset: -48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 22px;
+      padding: 30px;
+      transform: rotate(-3.5deg) scale(1.06);
+    }
+    .tile {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--sl-border);
+      background: var(--sl-surface);
+      box-shadow: var(--sl-shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+    .tile-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tile-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .tile-bar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sl-border);
+      display: inline-block;
+    }
+    .tile-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--sl-ink);
+      opacity: 0.75;
+    }
+    .veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--sl-bg) 78%, transparent) 0%, color-mix(in srgb, var(--sl-bg) 90%, transparent) 72%);
+      pointer-events: none;
+    }
+    .center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 70px;
+      text-align: center;
+      z-index: 10;
+    }
+    .lead {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--sl-ink);
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .mega {
+      font-size: 108px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--sl-ink);
+    }
+    .mega .hl {
+      color: var(--sl-accent);
+    }
+    .badges {
+      display: flex;
+      gap: 18px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .wcard {
+      padding: 14px 28px;
+      border-radius: 16px;
+      background: var(--sl-surface);
+      color: var(--sl-ink);
+      border: 1.5px solid var(--sl-border);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: var(--sl-highlight), var(--sl-shadow);
+    }
+    .wcard.accent {
+      background: var(--sl-accent);
+      color: var(--sl-accent-ink);
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="sl-stage" id="sl-h08" data-composition-id="sl-h08" data-width="1920" data-height="1080" data-duration="8.0">
+    <div class="wall" id="h8-wall"></div>
+    <div class="veil"></div>
+    <div class="center">
+      <div class="lead" id="h8-lead"></div>
+      <div class="mega"><span id="h8-left"></span> <span class="hl" id="h8-hl"></span></div>
+      <div class="badges" id="h8-badges"></div>
+    </div>
+  </div>
+  <script>
+    const p = SLKit.readProps({
+      lead: "这可能是你见过最清楚的完整指南",
+      titleLeft: "用代码做",
+      titleHighlight: "动画视频",
+      badges: ["不会剪辑", "不会 AE", "甚至不会写代码"],
+      tiles: [
+        { label: "01 · 4K 矢量画布", sub: "3840 × 2160" },
+        { label: "02 · 30FPS 逐帧连拍", sub: "零丢帧直出" },
+        { label: "03 · 组件库搭积木", sub: "39+ 实机模块" },
+        { label: "04 · 静帧先定调", sub: "3 套配色可选" },
+        { label: "05 · 拟真配音闪避", sub: "声画毫秒同步" },
+        { label: "06 · 一键渲染交付", sub: "多比例封面" }
+      ]
+    });
+
+    document.getElementById("h8-lead").textContent = p.lead || "";
+    document.getElementById("h8-left").textContent = p.titleLeft || "";
+    document.getElementById("h8-hl").textContent = p.titleHighlight || "";
+
+    const wall = document.getElementById("h8-wall");
+    (p.tiles || []).slice(0, 6).forEach((t, idx) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      if (t.video) {
+        const v = document.createElement("video");
+        v.id = `h8-v${idx}`;
+        v.className = "clip tile-media";
+        v.src = t.video;
+        v.setAttribute("data-start", "0");
+        v.setAttribute("data-duration", String(p.duration || 8.0));
+        v.setAttribute("data-loop", "");
+        v.muted = true;
+        v.playsInline = true;
+        tile.appendChild(v);
+      } else if (t.img) {
+        const img = document.createElement("img");
+        img.className = "tile-media";
+        img.src = t.img;
+        img.alt = t.label || "";
+        tile.appendChild(img);
+      } else {
+        tile.innerHTML = `<div class="tile-bar"><i></i><i></i><i></i></div><div><div class="tile-title">${t.label || ""}</div><div style="font-size:18px;color:var(--sl-muted);margin-top:8px;font-weight:700;">${t.sub || ""}</div></div>`;
+      }
+      wall.appendChild(tile);
+    });
+
+    const badgesEl = document.getElementById("h8-badges");
+    const bList = p.badges || [];
+    bList.forEach((b, idx) => {
+      const span = document.createElement("div");
+      span.className = idx === bList.length - 1 ? "wcard accent" : "wcard";
+      span.id = `h8-b${idx}`;
+      span.textContent = b;
+      badgesEl.appendChild(span);
+    });
+
+    SLKit.ensureTimeline("sl-h08", 8.0, (tl) => {
+      tl.to("#h8-wall", { scale: 1.0, duration: 8.0, ease: "sine.inOut" }, 0);
+      tl.from(["#h8-lead", ".mega"], { y: 34, opacity: 0, duration: 0.55, stagger: 0.18, ease: "power3.out" }, 0.15);
+      bList.forEach((_, idx) => {
+        tl.from(`#h8-b${idx}`, { y: 22, opacity: 0, scale: 0.9, duration: 0.4, ease: "back.out(1.6)" }, 1.2 + idx * 0.35);
+      });
+    });
+  </script>
+</body>
+</html>
