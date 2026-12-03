@@ -2,31 +2,31 @@
 
 # 🎬 ShuziLens Video (`shuzilens-video`)
 
-**一句话跑通你的 4K 商业级动效视频生产线**  
-从 `4 小时` 手动剪辑，变成 `20 分钟` 导演确认 —— 专为 AI 编程智能体（Claude Code / Codex / Cursor / Antigravity）打造。
+**HTML-native 4K/1080p AI 视频生产线 Skill · 一句话选题到成片交付**  
+从 `4 小时` 手动剪辑，变成 `20 分钟` 导演拍板 —— 专为 **Claude Code / Codex / Cursor / Antigravity** 打造。
 
 [![Live Studio](https://img.shields.io/badge/在线体验_52_类动效组件-shuzilens.cn-7c6cf6?style=for-the-badge)](https://shuzilens.cn/components)
-[![Digital Toolbox](https://img.shields.io/badge/数字工具箱-往期神器合集-10b981?style=for-the-badge)](https://shuzilens.cn/toolbox)
 [![Pro Edition](https://img.shields.io/badge/Pro_扩展包-解锁全部_52_类组件-f59e0b?style=for-the-badge)](https://shuzilens.cn/pro)
-[![License: MIT](https://img.shields.io/badge/License-MIT-111113?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![4K Pipeline](https://img.shields.io/badge/Output-4K_30fps_MP4-141416?style=for-the-badge)](https://shuzilens.cn)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-[🌐 官网在线体验](https://shuzilens.cn) · [🎞️ 动效预览](#-实机成片动效预览) · [⚡ 快速安装](#-30-秒安装与使用) · [🧩 开源 vs Pro](#-开源基础版-vs-pro-扩展包)
+[🌐 官网在线体验](https://shuzilens.cn) · [🎞️ 4K 动效预览](#-4k-实机成片动效预览) · [🎨 风格与封面](#-多视觉风格与双比例封面) · [⚡ 30 秒安装](#-30-秒安装与品牌自定义) · [💎 开源 vs Pro](#-开源基础版-vs-pro-扩展包)
 
 </div>
 
 ---
 
-## 🎞️ 实机成片动效预览
+## 🎞️ 4K 实机成片动效预览
 
-> 以下画面**全部由本工作流通过 HTML/GSAP 代码直接渲染为 4K 30fps 成片**，非传统 AE 手工关键帧：
+> 以下画面**全部由本工作流通过 HTML / GSAP / HyperFrames 直接渲染为 4K 30fps 成片**，非 AE 手工关键帧。
+
+| 极简白紫认知流 · 真实生成网页对比 | 暗黑舞台 · 官方实机动效连播 |
+| :---: | :---: |
+| <img src="./assets/demo-white-violet.gif" alt="极简白紫认知流 4K 实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="暗黑舞台实机动效演示" width="100%" /> |
 
 <p align="center">
-  <img src="./assets/demo-shotcraft.gif" alt="ShuziLens 4K 动效开场与多镜头转场演示" width="88%" />
+  <img src="./assets/showcase-4k.webp" alt="3D 镜头配方与多屏滚动成片" width="88%" />
 </p>
-
-| 暗夜故事板动态演示（`OpenMotion` 案例） | 极简白紫实机界面快切（`Echo-Loop` 案例） |
-| :---: | :---: |
-| <img src="./assets/demo-openmotion.gif" alt="OpenMotion 动效演示" width="100%" /> | <img src="./assets/demo-echoloop.gif" alt="Echo-Loop 实机界面快切" width="100%" /> |
 
 <p align="center">
   👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>52 类动效组件</b>、拖动时间轴与实时切换主题
@@ -34,17 +34,21 @@
 
 ---
 
-## 🎨 同套组件多主题换肤 × 双比例封面
+## 🎨 多视觉风格与双比例封面
 
-### 1. 一键切换主题风格
-| 极简白紫认知流（开源默认） | 黑曜流金影视风（Pro 主题质感） |
-| :---: | :---: |
-| <img src="./assets/theme-white.jpg" alt="极简白紫风格" width="100%" /> | <img src="./assets/theme-obsidian.jpg" alt="黑曜流金风格" width="100%" /> |
+### 1. 同套工作流适配多种视觉气质 + `.env` 品牌可配标准片尾
+| 极简白紫认知流（默认主力） | 黑金社论实景 B-Roll 流 | 品牌可配标准片尾（`.env` 驱动） |
+| :---: | :---: | :---: |
+| <img src="./assets/style-white-violet.webp" alt="极简白紫认知流" width="100%" /> | <img src="./assets/style-obsidian-broll.webp" alt="黑金社论实景流" width="100%" /> | <img src="./assets/style-outro-cta.webp" alt="品牌可配标准片尾" width="100%" /> |
 
-### 2. 自动产出 `4:3`（B站/YouTube）& `3:4`（小红书/抖音）双比例封面
-| `4:3` 横版封面 | `3:4` 竖版封面 |
-| :---: | :---: |
-| <img src="./assets/cover-4x3.webp" alt="4:3 横版封面" width="400" /> | <img src="./assets/cover-3x4.webp" alt="3:4 竖版封面" width="240" /> |
+### 2. 自动产出 `4:3`（B站 / YouTube）& `3:4`（小红书 / 抖音）高点击双比例封面
+| 小红书暖米手账荧光笔风（`4:3`） | 黑金社论实景拼贴风（`4:3`） | 极简白紫金工作室风（`4:3`） |
+| :---: | :---: | :---: |
+| <img src="./assets/cover-xhs-4x3.webp" alt="小红书暖米手账风 4:3" width="100%" /> | <img src="./assets/cover-fengji-4x3.webp" alt="黑金社论拼贴风 4:3" width="100%" /> | <img src="./assets/cover-4x3.webp" alt="极简白紫金工作室风 4:3" width="100%" /> |
+
+| 小红书竖版封面（`3:4`） | 黑金社论竖版封面（`3:4`） | 极简白紫金竖版封面（`3:4`） |
+| :---: | :---: | :---: |
+| <img src="./assets/cover-xhs-3x4.webp" alt="小红书暖米手账风 3:4" width="76%" /> | <img src="./assets/cover-fengji-3x4.webp" alt="黑金社论拼贴风 3:4" width="76%" /> | <img src="./assets/cover-3x4.webp" alt="极简白紫金工作室风 3:4" width="76%" /> |
 
 ---
 
@@ -54,21 +58,21 @@
 flowchart LR
   A["给选题 / 产品链接"] --> B["门 1：核实事实 + 逐句动作表"]
   B --> C["门 2：渲染差异化风格静帧"]
-  C --> D["AI 自动配音 + BGM 闪避 + 组件拼装"]
+  C --> D["多引擎配音 + BGM 闪避 + 组件拼装"]
   D --> E["门 3：抽帧三问自检 + 4K MP4 导出"]
   E --> F["3:4 / 4:3 双封面 + 发布包"]
 ```
 
-- **门 1 · 选题核实与逐句动作表**：自动抓取产品资料，生成口播稿与「对象 → 变化 → 交接」分镜表，你只需审稿拍板。
-- **门 2 · 风格效果图定调**：先用真实素材渲染静帧预览，选定视觉方向后再写全片动画，彻底避免返工。
+- **门 1 · 选题核实与逐句动作表**：自动抓取产品真实资料，生成口播稿与「对象 → 变化 → 交接」分镜表，你只需审稿拍板。
+- **门 2 · 风格效果图定调**：先用真实截图渲染差异化静帧预览，选定方向后再写全片动画，彻底避免返工。
 - **门 3 · 配音闪避与 4K 质检交付**：
   - 支持 **多引擎 TTS**（有 `DOUBAO_TTS_API_KEY` / `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` / `MINIMAX_API_KEY` 走收费引擎；无 Key 自动降级免费 `edge-tts` / `say` 兜底）；
   - 按停顿自动反推时间轴并对 BGM 进行 **自动闪避压低**；
-  - 执行 `hyperframes lint` + **抽帧三问自检** + 混音峰值校验（`< -1.0 dB`）后渲染 **4K MP4**。
+  - 执行 `hyperframes lint` + **抽帧三问自检** + 音量峰值校验（`< -1.0 dB`）后渲染 **4K MP4**。
 
 ---
 
-## ⚡ 30 秒安装与使用
+## ⚡ 30 秒安装与品牌自定义
 
 ### 方式一：一句话让 AI Agent 自动安装（推荐）
 直接把下面这句话发给 **Claude Code / Codex / Cursor / Antigravity**：
@@ -82,10 +86,10 @@ git clone https://github.com/lenslp/shuzilens-video.git ~/.gemini/config/skills/
 ```
 *(若使用 Claude Code / Cursor，放到对应 `.claude/skills/` 或 `.cursor/skills/` 目录即可)*
 
-### 自定义你的品牌与配音（`.env`）
+### 自定义你的品牌水印、片尾与配音（`.env`）
 ```bash
 cp .env.example .env
-# 在 .env 中填入你的频道名 BRAND_NAME、片尾口号 OUTRO_SLOGAN（默认不写死任何品牌）
+# 在 .env 中填入你的频道名 BRAND_NAME、片尾口号 OUTRO_SLOGAN（绝不写死任何第三方品牌）
 # 如需自动合成配音，可选填入 DOUBAO_TTS_API_KEY / OPENAI_API_KEY；不填则自动降级免费 edge-tts
 ```
 
@@ -94,22 +98,25 @@ cp .env.example .env
 > **「用 shuzilens-video 给这个产品做一期 4K 介绍视频」**
 
 <details>
-<summary>常用脚本命令（检索组件 / 一键拼装工程）</summary>
+<summary>常用脚本命令（检索组件 / 一键拼装工程 / 批量审计）</summary>
 
 ```bash
 # 按用途或关键词检索组件
 python3 ./scripts/catalog.py --use hook
 python3 ./scripts/catalog.py --query "对比"
 
-# 根据分镜 JSON 一键生成 HyperFrames 工程骨架
+# 根据分镜 JSON 一键生成 HyperFrames 工程骨架（自动读取 .env 品牌配置）
 python3 ./scripts/assemble.py --storyboard storyboard.json --out-dir ./episode-01
+
+# 批量抽帧审计全部组件可用性
+python3 ./scripts/audit_components.py
 ```
 
 </details>
 
 ---
 
-## 🧩 开源基础版 vs Pro 扩展包
+## 💎 开源基础版 vs Pro 扩展包
 
 本仓库遵循 **MIT 协议开源**，包含完整三门闭环工作流、`.env` 品牌自定义与 **13 类基础实机组件**，可直接跑通全流程出片。
 
