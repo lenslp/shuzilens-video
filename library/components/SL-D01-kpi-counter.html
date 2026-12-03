@@ -32,26 +32,37 @@
         { num: 4, suffix: "K", label: "最高输出规格", delta: "60fps 流畅" }
       ]
     });
-    document.getElementById("d1-head").textContent = p.title;
-    document.getElementById("d1-grid").innerHTML = (p.metrics || []).slice(0, 3).map((m, i) => `
+    const titleText = p.title ?? p.headline ?? "";
+    document.getElementById("d1-head").textContent = titleText;
+    const metrics = (p.metrics || []).slice(0, 3).map((m) => {
+      const rawNum = m.num ?? m.value ?? m.count ?? 0;
+      const numVal = Number(rawNum);
+      return {
+        num: Number.isFinite(numVal) ? numVal : 0,
+        isFloat: String(rawNum).includes("."),
+        suffix: m.suffix ?? m.unit ?? "",
+        label: m.label ?? m.title ?? m.name ?? "",
+        delta: m.delta ?? m.badge ?? m.sub ?? ""
+      };
+    });
+    document.getElementById("d1-grid").innerHTML = metrics.map((m, i) => `
       <div class="kpi d1-k ${i === 1 ? 'dark' : ''}">
-        <div class="num"><span id="d1-n${i}">0</span>${m.suffix || ""}</div>
+        <div class="num"><span id="d1-n${i}">0</span>${m.suffix}</div>
         <div class="lbl">${m.label}</div>
-        <div class="delta">${m.delta}</div>
+        ${m.delta ? `<div class="delta">${m.delta}</div>` : ""}
       </div>
     `).join("");
 
     SLKit.ensureTimeline("sl-d01", 5.0, (tl) => {
       tl.fromTo(".d1-k", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.25, ease: "power2.out" }, 0.1);
-      (p.metrics || []).slice(0, 3).forEach((m, i) => {
+      metrics.forEach((m, i) => {
         const obj = { val: 0 };
-        const isFloat = String(m.num).includes(".");
         tl.to(obj, {
-          val: Number(m.num),
+          val: m.num,
           duration: 1.4,
           ease: "power2.out",
           onUpdate: () => {
-            document.getElementById(`d1-n${i}`).textContent = isFloat ? obj.val.toFixed(1) : Math.round(obj.val);
+            document.getElementById(`d1-n${i}`).textContent = m.isFloat ? obj.val.toFixed(1) : Math.round(obj.val);
           }
         }, 0.4 + i * 0.2);
       });
