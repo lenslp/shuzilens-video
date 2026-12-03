@@ -2,11 +2,25 @@
 """Assemble a multi-scene HyperFrames episode project from a storyboard JSON & SL-* components."""
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 from catalog import load_merged_items
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def _load_env_file(env_path: Path) -> dict[str, str]:
+    vals: dict[str, str] = {}
+    if not env_path.is_file():
+        return vals
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        vals[k.strip()] = v.strip().strip('"').strip("'")
+    return vals
 
 
 def main() -> int:
@@ -27,10 +41,11 @@ def main() -> int:
 
     catalog = {i["id"]: i for i in load_merged_items()}
 
+    env_cfg = {**_load_env_file(ROOT_DIR / ".env"), **_load_env_file(Path.cwd() / ".env")}
     theme = sb.get("theme", "fredtalk-clean")
     title = sb.get("title", "ShuziLens Episode")
-    brand = sb.get("brand", "数字Lens")
-    badge = sb.get("badge", "AI")
+    brand = sb.get("brand") or os.environ.get("BRAND_NAME") or env_cfg.get("BRAND_NAME") or "YourChannel"
+    badge = sb.get("badge") or os.environ.get("BRAND_BADGE") or env_cfg.get("BRAND_BADGE") or ""
 
     scenes = sb.get("scenes", [])
     cursor = 0.0

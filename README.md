@@ -5,9 +5,9 @@
 **一句话跑通你的 4K 商业级动效视频生产线**  
 从 `4 小时` 手动剪辑，变成 `20 分钟` 导演确认 —— 专为 AI 编程智能体（Claude Code / Codex / Cursor / Antigravity）打造。
 
-[![Live Studio](https://img.shields.io/badge/在线体验_39_类动效组件-shuzilens.cn-7c6cf6?style=for-the-badge)](https://shuzilens.cn/components)
-[![Digital Toolbox](https://img.shields.io/badge/数字工具箱-36_款往期神器-10b981?style=for-the-badge)](https://shuzilens.cn/toolbox)
-[![Pro Edition](https://img.shields.io/badge/Pro_扩展包-解锁全部_39+_组件-f59e0b?style=for-the-badge)](https://shuzilens.cn/pro)
+[![Live Studio](https://img.shields.io/badge/在线体验_65_类动效组件-shuzilens.cn-7c6cf6?style=for-the-badge)](https://shuzilens.cn/components)
+[![Digital Toolbox](https://img.shields.io/badge/数字工具箱-往期神器合集-10b981?style=for-the-badge)](https://shuzilens.cn/toolbox)
+[![Pro Edition](https://img.shields.io/badge/Pro_扩展包-解锁全部_65_类组件-f59e0b?style=for-the-badge)](https://shuzilens.cn/pro)
 [![License: MIT](https://img.shields.io/badge/License-MIT-111113?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 [🌐 官网在线体验](https://shuzilens.cn) · [🎞️ 动效预览](#-实机成片动效预览) · [⚡ 快速安装](#-30-秒安装与使用) · [🧩 开源 vs Pro](#-开源基础版-vs-pro-扩展包)
@@ -29,7 +29,7 @@
 | <img src="./assets/demo-openmotion.gif" alt="OpenMotion 动效演示" width="100%" /> | <img src="./assets/demo-echoloop.gif" alt="Echo-Loop 实机界面快切" width="100%" /> |
 
 <p align="center">
-  👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>39 类动效组件</b>、拖动时间轴与实时切换主题
+  👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>65 类动效组件</b>、拖动时间轴与实时切换主题
 </p>
 
 ---
@@ -82,6 +82,13 @@ git clone https://github.com/lenslp/shuzilens-video.git ~/.gemini/config/skills/
 ```
 *(若使用 Claude Code / Cursor，放到对应 `.claude/skills/` 或 `.cursor/skills/` 目录即可)*
 
+### 自定义你的品牌与配音（`.env`）
+```bash
+cp .env.example .env
+# 在 .env 中填入你的频道名 BRAND_NAME、片尾口号 OUTRO_SLOGAN（默认不写死任何品牌）
+# 如需自动合成配音，可选填入 DOUBAO_TTS_API_KEY / OPENAI_API_KEY；不填则自动降级免费 edge-tts
+```
+
 ### 装好后怎么用？
 在任意项目目录或对话中直接说：
 > **「用 shuzilens-video 给这个产品做一期 4K 介绍视频」**
@@ -104,19 +111,19 @@ python3 ./scripts/assemble.py --storyboard storyboard.json --out-dir ./episode-0
 
 ## 🧩 开源基础版 vs Pro 扩展包
 
-本仓库遵循 **MIT 协议开源**，包含完整三门闭环工作流与 **12 类基础实机组件**，可直接跑通全流程出片。
+本仓库遵循 **MIT 协议开源**，包含完整三门闭环工作流、`.env` 品牌自定义与 **13 类基础实机组件**，可直接跑通全流程出片。
 
 | 能力维度 | 开源基础版（本仓库） | Pro 扩展包（`shuzilens-video-pro`） |
 | :--- | :--- | :--- |
 | **价格** | **¥0（MIT 开源）** | **¥399 一次性买断** |
-| **实机组件库** | **12 类基础组件**（`SL-H01/03/04`, `C01`, `D01/02`, `L01/02`, `P01/05`, `U01`, `T01`） | **完整 39+ 类**（新增 **27 类高阶动效**：2.5D 贴面巡游、5:1 前后对比杆、聚光灯、扫描线、2×2 画廊等） |
+| **实机组件库** | **13 类基础组件**（`SL-H01/03/04/08`, `C01`, `D01/02`, `L01/02`, `P01/05`, `U01`, `T01`） | **完整 65 类**（新增 **52 类高阶动效**：2.5D 贴面巡游、5:1 前后对比杆、聚光灯、扫描线、2×2 画廊、录屏/UI 交互等） |
 | **三门闭环 & 4K 导出** | ✅ 完整支持 | ✅ 完整支持 + 复杂场景骨架 |
-| **多引擎配音 & BGM 闪避** | ✅ 完整支持 | ✅ 完整支持 |
-| **双比例封面 & 持续上新** | ✅ 基础流程 | ✅ 全套爆款风格 + 持续新增组件 + 专属微信群 |
+| **品牌自定义 & 多引擎配音** | ✅ `.env` 自定义频道名/片尾 + 免费兜底 | ✅ 全套多主题换肤 + 持续新增组件 |
+| **双比例封面 & 售后支持** | ✅ 基础流程 | ✅ 全套爆款封面风格 + 专属微信答疑群 |
 
 ### 如何解锁 Pro 扩展包？
 1. 前往官网 **[shuzilens.cn/pro](https://shuzilens.cn/pro)** 扫码添加作者微信（备注 `Pro 扩展包`）获取官方 `shuzilens-video-pro.zip`。
-2. 在本仓库目录下执行一条命令即可离线合并解锁全部 39+ 类组件：
+2. 在本仓库目录下执行一条命令即可离线合并解锁全部 **65 类**组件：
 ```bash
 python3 ./scripts/import_pro.py --zip /path/to/shuzilens-video-pro.zip
 ```
