@@ -20,7 +20,15 @@
 
 > 以下画面**全部由本工作流通过 HTML / GSAP / HyperFrames 直接渲染为 4K 30fps 成片**，非 AE 手工关键帧。
 
-| 极简白紫认知流 · 真实生成网页对比 | 暗黑舞台 · 官方实机动效连播 |
+| OpenMotion 实测 · 多轨时间轴痛点对比 | OpenMotion 实测 · 对话直出动效演示 |
+| :---: | :---: |
+| <img src="./assets/demo-openmotion-timeline.gif" alt="OpenMotion 多轨时间轴对比" width="100%" /> | <img src="./assets/demo-openmotion-prompt.gif" alt="OpenMotion 对话直出动效演示" width="100%" /> |
+
+| 5 个 AI 设计网站 · 暗黑 Bento 规范卡 | 5 个 AI 设计网站 · 滚动交互三栏实机 |
+| :---: | :---: |
+| <img src="./assets/demo-5sites-refero.gif" alt="5 个设计网站 Refero Styles 演示" width="100%" /> | <img src="./assets/demo-5sites-scrolltide.gif" alt="5 个设计网站 Scrolltide 滚动交互" width="100%" /> |
+
+| Top 10 设计 Skills · 实机网页对比 | Top 10 设计 Skills · 官方实机动效连播 |
 | :---: | :---: |
 | <img src="./assets/demo-white-violet.gif" alt="极简白紫认知流 4K 实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="暗黑舞台实机动效演示" width="100%" /> |
 
