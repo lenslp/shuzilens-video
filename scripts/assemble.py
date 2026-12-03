@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from catalog import load_merged_items
@@ -67,12 +68,25 @@ def main() -> int:
         props = dict(sc.get("props", {}))
         props["theme"] = theme
 
-        # Read source component HTML and rewrite kit paths + inject scene props cleanly
+        # Read source component HTML and convert to HyperFrames <template> sub-composition
         raw_html = (ROOT_DIR / comp_meta["file"]).read_text(encoding="utf-8")
-        raw_html = raw_html.replace("../kit/", "assets/kit/")
-        raw_html = raw_html.replace('class="sl-stage" ', '')
-        inject = f"<script>window.__SL_PROPS__ = {json.dumps(props, ensure_ascii=False)};</script>\n</head>"
-        raw_html = raw_html.replace("</head>", inject)
+        style_blocks = re.findall(r"<style[^>]*>.*?</style>", raw_html, flags=re.S | re.I)
+        body_m = re.search(r"<body[^>]*>(.*?)</body>", raw_html, flags=re.S | re.I)
+        body_inner = body_m.group(1) if body_m else raw_html
+        body_inner = body_inner.replace(
+            'class="sl-stage"',
+            'style="position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--sl-bg);color:var(--sl-ink);"',
+        )
+        # Scope script inside IIFE and inject props before SLKit.readProps
+        props_stmt = f"window.__SL_PROPS__ = {json.dumps(props, ensure_ascii=False)};"
+        body_inner = re.sub(
+            r"<script>\s*(.*?)\s*</script>",
+            lambda m: f"<script>\n(() => {{\n  {props_stmt}\n  {m.group(1)}\n}})();\n</script>",
+            body_inner,
+            count=1,
+            flags=re.S | re.I,
+        )
+        raw_html = "<template>\n" + "\n".join(style_blocks) + "\n" + body_inner.strip() + "\n</template>\n"
 
         comp_file = out_dir / "compositions" / f"{sid}.html"
         comp_file.write_text(raw_html, encoding="utf-8")
@@ -137,11 +151,15 @@ def main() -> int:
     (out_dir / "compositions" / "captions.html").write_text(captions_html, encoding="utf-8")
 
     index_html = f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="{theme}">
 <head>
   <meta charset="utf-8" />
   <title>{title}</title>
+  <link rel="stylesheet" href="assets/kit/tokens.css" />
+  <style>#main{{position:relative;width:1920px;height:1080px;overflow:hidden;}} #main>.clip{{position:absolute;left:0;top:0;width:1920px;height:1080px;}}</style>
   <script src="assets/kit/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};</script>
+  <script src="assets/kit/props.js"></script>
 </head>
 <body style="margin:0;width:1920px;height:1080px;overflow:hidden;">
   <div id="main" data-composition-id="main" data-start="0" data-duration="{total_dur}" data-width="1920" data-height="1080" data-fps="30">
