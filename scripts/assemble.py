@@ -42,7 +42,7 @@ def main() -> int:
     catalog = {i["id"]: i for i in load_merged_items()}
 
     env_cfg = {**_load_env_file(ROOT_DIR / ".env"), **_load_env_file(Path.cwd() / ".env")}
-    theme = sb.get("theme", "fredtalk-clean")
+    theme = sb.get("theme", "studio-violet")
     title = sb.get("title", "ShuziLens Episode")
     brand = sb.get("brand") or os.environ.get("BRAND_NAME") or env_cfg.get("BRAND_NAME") or "YourChannel"
     badge = sb.get("badge") or os.environ.get("BRAND_BADGE") or env_cfg.get("BRAND_BADGE") or ""

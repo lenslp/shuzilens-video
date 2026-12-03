@@ -3,16 +3,16 @@
   "studio": "ShuziLens Video Studio",
   "themes": [
     {
-      "id": "fredtalk-clean",
-      "name": "极简白紫认知流"
+      "id": "studio-violet",
+      "name": "晨雾白紫"
     },
     {
-      "id": "dark-geek",
-      "name": "暗黑极客财经"
+      "id": "obsidian-gold",
+      "name": "黑曜流金"
     },
     {
-      "id": "cream-pop",
-      "name": "奶油波普对比"
+      "id": "warm-coral",
+      "name": "暖杏珊瑚"
     }
   ],
   "uses": [
@@ -61,9 +61,9 @@
       "use": "hook",
       "duration": 4.5,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "开场",
@@ -90,9 +90,9 @@
       "use": "hook",
       "duration": 3.2,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "章节",
@@ -116,9 +116,9 @@
       "use": "hook",
       "duration": 4.2,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "关键词",
@@ -141,9 +141,9 @@
       "use": "compare",
       "duration": 5.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "价格对比",
@@ -169,9 +169,9 @@
       "use": "data",
       "duration": 5.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "数据",
@@ -193,9 +193,9 @@
       "use": "data",
       "duration": 5.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "进度条",
@@ -217,9 +217,9 @@
       "use": "list",
       "duration": 5.5,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "要点",
@@ -241,9 +241,9 @@
       "use": "list",
       "duration": 5.5,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "步骤",
@@ -266,9 +266,9 @@
       "use": "diagram",
       "duration": 5.5,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "数字",
@@ -291,9 +291,9 @@
       "use": "diagram",
       "duration": 5.5,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "时间轴",
@@ -315,9 +315,9 @@
       "use": "ui-demo",
       "duration": 5.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "手机",
@@ -342,9 +342,9 @@
       "use": "terminal",
       "duration": 7.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "终端",
@@ -371,9 +371,9 @@
       "use": "hook",
       "duration": 8.0,
       "themes": [
-        "fredtalk-clean",
-        "dark-geek",
-        "cream-pop"
+        "studio-violet",
+        "obsidian-gold",
+        "warm-coral"
       ],
       "tags": [
         "开场",

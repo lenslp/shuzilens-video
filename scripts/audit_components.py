@@ -13,7 +13,7 @@ CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture mid-animation frames for all catalog components")
-    parser.add_argument("--theme", default="fredtalk-clean", help="Theme id to audit")
+    parser.add_argument("--theme", default="studio-violet", help="Theme id to audit")
     parser.add_argument("--out-dir", default=str(ROOT_DIR / ".snapshots" / "component-audit"), help="Output directory")
     parser.add_argument("--thumbs-dir", default="", help="Optional directory to write 640x360 JPG thumbnails")
     args = parser.parse_args()
