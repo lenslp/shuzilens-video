@@ -83,6 +83,5 @@ description: >-
    - 运行 `python3 ./scripts/loudness.py <out.mp4>` 核实综合响度（`≥ -10.5 LUFS`）与真峰值（`≤ -1.0 dBTP`），并用 `ffprobe` 核实分辨率/帧率/时长；
    - 输出至目标目录并核对 `SHA-256`，从**最终 MP4** 中抽帧并用 `read_file` 复核画面。
 
-### Step 5（按需）：导出双比例封面与发布文案
-- 使用 Headless Chrome 输出 **`3:4` 竖图与 `4:3` 横图** 高清封面 PNG（短边 ≥ `1200px`），按 [visual-styles.md](./references/visual-styles.md) 第 5 节匹配封面风格，出图后用 `sips` 核对尺寸并看图验收；
-- 配套输出合规标题、简介、话题标签与首评文案。
+### Step 5（按需）：封面制作已抽离为独立 Skill
+- 封面设计规范已抽离至独立技能 `shuzilens-cover`（仅在用户需要出双比例封面时单独调用），本 Skill 专注正片制作与交付，不混入封面长规范。
