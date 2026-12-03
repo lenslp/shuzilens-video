@@ -20,21 +20,21 @@
 
 > 以下画面**全部由本工作流通过 HTML / GSAP / HyperFrames 直接渲染为 4K 30fps 成片**，非 AE 手工关键帧。
 
-| OpenMotion 实测 · 多轨时间轴痛点对比 | OpenMotion 实测 · 对话直出动效演示 |
+| 多轨时间轴痛点对比 | 对话直出动效演示 |
 | :---: | :---: |
-| <img src="./assets/demo-openmotion-timeline.gif" alt="OpenMotion 多轨时间轴对比" width="100%" /> | <img src="./assets/demo-openmotion-prompt.gif" alt="OpenMotion 对话直出动效演示" width="100%" /> |
+| <img src="./assets/demo-openmotion-timeline.gif" alt="多轨时间轴痛点对比" width="100%" /> | <img src="./assets/demo-openmotion-prompt.gif" alt="对话直出动效演示" width="100%" /> |
 
-| 5 个 AI 设计网站 · 暗黑 Bento 规范卡 | 5 个 AI 设计网站 · 滚动交互三栏实机 |
+| 暗黑 Bento 规范卡 | 滚动交互三栏实机 |
 | :---: | :---: |
-| <img src="./assets/demo-5sites-refero.gif" alt="5 个设计网站 Refero Styles 演示" width="100%" /> | <img src="./assets/demo-5sites-scrolltide.gif" alt="5 个设计网站 Scrolltide 滚动交互" width="100%" /> |
+| <img src="./assets/demo-5sites-refero.gif" alt="暗黑 Bento 规范卡" width="100%" /> | <img src="./assets/demo-5sites-scrolltide.gif" alt="滚动交互三栏实机" width="100%" /> |
 
-| Top 10 设计 Skills · 实机网页对比 | Top 10 设计 Skills · 官方实机动效连播 |
+| 实机网页对比 | 官方实机动效连播 |
 | :---: | :---: |
-| <img src="./assets/demo-white-violet.gif" alt="极简白紫认知流 4K 实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="暗黑舞台实机动效演示" width="100%" /> |
+| <img src="./assets/demo-white-violet.gif" alt="实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="官方实机动效连播" width="100%" /> |
 
-| 暗黑 3D 照片墙 · 黄金开场钩子 | 极简白紫 Bento · 高密度开场钩子 |
+| 黄金开场钩子 | 高密度开场钩子 |
 | :---: | :---: |
-| <img src="./assets/demo-photowall-hook.gif" alt="暗黑 3D 照片墙黄金开场钩子" width="100%" /> | <img src="./assets/demo-white-violet-hook.gif" alt="极简白紫 Bento 开场钩子" width="100%" /> |
+| <img src="./assets/demo-photowall-hook.gif" alt="黄金开场钩子" width="100%" /> | <img src="./assets/demo-white-violet-hook.gif" alt="高密度开场钩子" width="100%" /> |
 
 <p align="center">
   👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>52 类动效组件</b>、拖动时间轴与实时切换主题
