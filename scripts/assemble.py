@@ -35,9 +35,12 @@ def main() -> int:
     (out_dir / "assets" / "kit").mkdir(parents=True, exist_ok=True)
     (out_dir / "renders").mkdir(parents=True, exist_ok=True)
 
-    # Copy shared kit into episode so it is self-contained & editable
+    # Copy shared kit & built-in SFX into episode so it is self-contained & editable
     for name in ("tokens.css", "props.js", "gsap.min.js"):
         shutil.copy2(ROOT_DIR / "library" / "kit" / name, out_dir / "assets" / "kit" / name)
+    sfx_src = ROOT_DIR / "assets" / "sfx"
+    if sfx_src.is_dir():
+        shutil.copytree(sfx_src, out_dir / "assets" / "sfx", dirs_exist_ok=True)
 
     catalog = {i["id"]: i for i in load_merged_items()}
 
