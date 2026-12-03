@@ -33,7 +33,7 @@
 | <img src="./assets/demo-white-violet.gif" alt="极简白紫认知流 4K 实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="暗黑舞台实机动效演示" width="100%" /> |
 
 <p align="center">
-  <img src="./assets/showcase-4k.webp" alt="3D 镜头配方与多屏滚动成片" width="88%" />
+  <img src="./assets/demo-photowall-hook.gif" alt="3D 倾斜照片墙黄金开场钩子演示" width="88%" />
 </p>
 
 <p align="center">
