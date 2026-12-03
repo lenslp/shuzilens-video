@@ -1,7 +1,6 @@
 /* ShuziLens Studio — Shared Theme Tokens & Safe-Zone Kit */
 :root,
-[data-theme="studio-violet"],
-[data-theme="fredtalk-clean"] {
+[data-theme="studio-violet"] {
   --sl-bg: #ffffff;
   --sl-surface: #f4f4f5;
   --sl-surface-2: #e4e4e7;
