@@ -1,0 +1,78 @@
+{
+  "title": "Product Launch Film (No-VO Fast Cut)",
+  "theme": "obsidian-gold",
+  "mode": "launch-film",
+  "bgm": "assets/audio/bgm.mp3",
+  "scenes": [
+    {
+      "id": "beat-01-hook",
+      "component": "SL-H04",
+      "duration": 4.2,
+      "sfx": [{"file": "assets/sfx/impact-bass-1.mp3", "offset": 0.08, "volume": 0.34}],
+      "props": {
+        "words": ["快", "稳", "零剪辑"],
+        "headline": "Introducing YourProduct 2.0",
+        "subline": "Ship 4K product demos in minutes, not days."
+      }
+    },
+    {
+      "id": "beat-02-pain",
+      "component": "SL-H01",
+      "duration": 4.5,
+      "sfx": [
+        {"file": "assets/sfx/brush-stroke.mp3", "offset": 0.85, "volume": 0.48},
+        {"file": "assets/sfx/whoosh-short.mp3", "offset": 1.60, "volume": 0.44}
+      ],
+      "props": {
+        "pill": "WHY SWITCH",
+        "badText": "4 小时手工关键帧与多轨对齐",
+        "goodText": "一句提示词直出 4K 商业级成片",
+        "leftLabel": "Before · 传统后期",
+        "rightLabel": "After · YourProduct"
+      }
+    },
+    {
+      "id": "beat-03-speed",
+      "component": "SL-D02",
+      "duration": 4.0,
+      "sfx": [
+        {"file": "assets/sfx/riser.mp3", "offset": 0.15, "volume": 0.36},
+        {"file": "assets/sfx/whoosh-cinematic.mp3", "offset": 3.20, "volume": 0.40}
+      ],
+      "props": {
+        "title": "16× Faster Production Workflow",
+        "bars": [
+          {"label": "YourProduct 2.0", "value": 96, "display": "15 mins"},
+          {"label": "Manual Editing", "value": 18, "display": "4+ hours"}
+        ]
+      }
+    },
+    {
+      "id": "beat-04-metrics",
+      "component": "SL-D01",
+      "duration": 3.5,
+      "sfx": [
+        {"file": "assets/sfx/sparkle.mp3", "offset": 0.35, "volume": 0.50},
+        {"file": "assets/sfx/ping.mp3", "offset": 2.10, "volume": 0.58}
+      ],
+      "props": {
+        "title": "Built for Creators & Indie Makers",
+        "metrics": [
+          {"value": "4K", "label": "60/30fps Native Export"},
+          {"value": "52", "label": "Motion Components"},
+          {"value": "0", "label": "Timeline Keyframing"}
+        ]
+      }
+    },
+    {
+      "id": "beat-05-outro",
+      "component": "SL-T01",
+      "duration": 4.0,
+      "sfx": [{"file": "assets/sfx/chime.mp3", "offset": 0.25, "volume": 0.68}],
+      "props": {
+        "command": "npx -y skills add lenslp/shuzilens-video -g --all",
+        "cta": "Available Today · Try It Free"
+      }
+    }
+  ]
+}

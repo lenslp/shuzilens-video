@@ -1,6 +1,7 @@
-.snapshots/
-pro/
 __pycache__/
 *.pyc
-.DS_Store
 .env
+.snapshots/
+.update_cache.json
+.DS_Store
+pro/

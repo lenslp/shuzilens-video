@@ -80,19 +80,28 @@ flowchart LR
 
 ---
 
-## ⚡ 30 秒安装与品牌自定义
+## ⚡ 10 秒一行安装与品牌自定义
 
-### 方式一：一句话让 AI Agent 自动安装（推荐）
+### 方式一：一行 CLI 命令全局安装（最推荐）
+```bash
+npx -y skills add lenslp/shuzilens-video -g --all
+```
+*(自动安装到 Claude Code / Cursor / Codex / Antigravity 全局技能目录)*
+
+### 方式二：一句话让 AI Agent 自动安装
 直接把下面这句话发给 **Claude Code / Codex / Cursor / Antigravity**：
 ```text
 帮我安装 https://github.com/lenslp/shuzilens-video 作为 shuzilens-video Skill
 ```
 
-### 方式二：手动克隆到本地 Skills 目录
+### 方式三：手动克隆与版本自检升级
 ```bash
 git clone https://github.com/lenslp/shuzilens-video.git ~/.gemini/config/skills/shuzilens-video
+
+# 检查是否有新版 / 一键升级
+python3 ~/.gemini/config/skills/shuzilens-video/scripts/check_update.py
+python3 ~/.gemini/config/skills/shuzilens-video/scripts/check_update.py --upgrade
 ```
-*(若使用 Claude Code / Cursor，放到对应 `.claude/skills/` 或 `.cursor/skills/` 目录即可)*
 
 ### 自定义你的品牌水印、片尾与配音（`.env`）
 ```bash
@@ -113,8 +122,11 @@ cp .env.example .env
 python3 ./scripts/catalog.py --use hook
 python3 ./scripts/catalog.py --query "对比"
 
-# 根据分镜 JSON 一键生成 HyperFrames 工程骨架（自动读取 .env 品牌配置）
+# 根据分镜 JSON 一键生成 HyperFrames 工程骨架（自动读取 .env 品牌配置与内置 14 款音效）
 python3 ./scripts/assemble.py --storyboard storyboard.json --out-dir ./episode-01
+
+# 直接套用「产品上线宣传片（Launch Film · 无配音快节奏）」模版
+python3 ./scripts/assemble.py --storyboard ./templates/launch-film/storyboard.json --out-dir ./my-launch-film
 
 # 批量抽帧审计全部组件可用性
 python3 ./scripts/audit_components.py

@@ -93,6 +93,18 @@ def main() -> int:
             cid = f"cap-{idx:02d}"
             caption_divs.append(f'      <div class="cap-line" id="{cid}">{sc["caption"]}</div>')
             caption_cues.append([f"#{cid}", round(cursor + 0.2, 2), round(cursor + dur - 0.15, 2)])
+        for s_idx, sfx in enumerate(sc.get("sfx", [])):
+            sfx_file = sfx.get("file", "")
+            if not sfx_file:
+                continue
+            sfx_start = round(cursor + float(sfx.get("offset", 0.0)), 2)
+            sfx_vol = float(sfx.get("volume", 0.48))
+            sfx_track = 4 + (s_idx % 2)
+            audio_tags.append(
+                f'      <audio id="sfx-{idx:02d}-{s_idx+1}" class="clip" src="{sfx_file}" '
+                f'data-start="{sfx_start:.2f}" data-duration="{float(sfx.get("duration", 0.8)):.2f}" '
+                f'data-track-index="{sfx_track}" data-volume="{sfx_vol:.2f}"></audio>'
+            )
 
         cursor += dur
 
