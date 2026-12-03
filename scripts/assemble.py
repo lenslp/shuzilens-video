@@ -77,6 +77,15 @@ def main() -> int:
             'class="sl-stage"',
             'style="position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--sl-bg);color:var(--sl-ink);"',
         )
+        # Ensure sub-composition id & duration match index.html and window.__timelines[sid]
+        body_inner = re.sub(r'data-composition-id="[^"]+"', f'data-composition-id="{sid}"', body_inner, count=1)
+        body_inner = re.sub(r'data-duration="[^"]+"', f'data-duration="{dur:.2f}"', body_inner, count=1)
+        body_inner = re.sub(
+            r'SLKit\.ensureTimeline\(\s*["\'][^"\']+["\']',
+            f'SLKit.ensureTimeline("{sid}"',
+            body_inner,
+            count=1,
+        )
         # Scope script inside IIFE and inject props before SLKit.readProps
         props_stmt = f"window.__SL_PROPS__ = {json.dumps(props, ensure_ascii=False)};"
         body_inner = re.sub(
@@ -92,7 +101,7 @@ def main() -> int:
         comp_file.write_text(raw_html, encoding="utf-8")
 
         scene_divs.append(
-            f'      <div id="{sid}" class="clip" data-composition-id="{comp_id.lower()}" '
+            f'      <div id="{sid}" class="clip" data-composition-id="{sid}" '
             f'data-composition-src="compositions/{sid}.html" data-start="{cursor:.2f}" '
             f'data-duration="{dur:.2f}" data-track-index="0" data-track-kind="graphics" '
             f'data-width="1920" data-height="1080"></div>'
@@ -126,7 +135,7 @@ def main() -> int:
 
     captions_html = f"""<template>
   <style>
-    #captions {{ position: absolute; inset: 0; pointer-events: none; font-family: "Inter", sans-serif; }}
+    #captions {{ position: absolute; inset: 0; background: transparent !important; pointer-events: none; font-family: "Inter", sans-serif; }}
     #cap-bar {{ position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 1620px; display: flex; justify-content: center; }}
     .cap-line {{ position: absolute; bottom: 0; white-space: nowrap; padding: 12px 32px; border-radius: 12px; background: #0d0d10; color: #ffffff; font-size: 36px; font-weight: 800; font-style: italic; box-shadow: 0 12px 28px rgba(0,0,0,0.32); opacity: 0; }}
     .wm {{ position: absolute; right: 48px; top: 40px; font-size: 26px; font-weight: 900; font-style: italic; border-bottom: 3px solid #f59e0b; padding-bottom: 4px; display: inline-flex; gap: 10px; align-items: center; }}
@@ -156,9 +165,9 @@ def main() -> int:
   <meta charset="utf-8" />
   <title>{title}</title>
   <link rel="stylesheet" href="assets/kit/tokens.css" />
-  <style>#main{{position:relative;width:1920px;height:1080px;overflow:hidden;}} #main>.clip{{position:absolute;left:0;top:0;width:1920px;height:1080px;}}</style>
+  <style>#main{{position:relative;width:1920px;height:1080px;overflow:hidden;}} #main>.clip{{position:absolute;left:0;top:0;width:1920px;height:1080px;}} #captions-layer{{background:transparent !important;}}</style>
   <script src="assets/kit/gsap.min.js"></script>
-  <script>window.__timelines = window.__timelines || {};</script>
+  <script>window.__timelines = window.__timelines || {{}};</script>
   <script src="assets/kit/props.js"></script>
 </head>
 <body style="margin:0;width:1920px;height:1080px;overflow:hidden;">
