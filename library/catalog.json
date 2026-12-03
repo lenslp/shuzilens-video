@@ -13,10 +13,6 @@
     {
       "id": "cream-pop",
       "name": "奶油波普对比"
-    },
-    {
-      "id": "ink-pixel",
-      "name": "国风手绘/像素"
     }
   ],
   "uses": [
@@ -67,8 +63,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "开场",
@@ -97,8 +92,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "章节",
@@ -124,8 +118,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "关键词",
@@ -150,8 +143,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "价格对比",
@@ -179,8 +171,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "数据",
@@ -204,8 +195,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "进度条",
@@ -229,8 +219,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "要点",
@@ -254,8 +243,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "步骤",
@@ -280,8 +268,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "数字",
@@ -306,8 +293,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "时间轴",
@@ -331,8 +317,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "手机",
@@ -359,8 +344,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "终端",
@@ -389,8 +373,7 @@
       "themes": [
         "fredtalk-clean",
         "dark-geek",
-        "cream-pop",
-        "ink-pixel"
+        "cream-pop"
       ],
       "tags": [
         "开场",

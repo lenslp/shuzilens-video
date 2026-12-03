@@ -51,23 +51,6 @@
   --sl-radius: 28px;
 }
 
-[data-theme="xuan-ink"],
-[data-theme="ink-pixel"] {
-  --sl-bg: #f7f3e9;
-  --sl-surface: #ede5d4;
-  --sl-surface-2: #d8ccb4;
-  --sl-ink: #1c1917;
-  --sl-muted: #6b6257;
-  --sl-accent: #c2410c;
-  --sl-accent-soft: rgba(194, 65, 12, 0.12);
-  --sl-accent-ink: #ffffff;
-  --sl-danger: #b91c1c;
-  --sl-border: rgba(28, 25, 23, 0.10);
-  --sl-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --sl-shadow: 0 1px 3px rgba(28, 25, 23, 0.08), 0 22px 52px -12px rgba(28, 25, 23, 0.14);
-  --sl-radius: 22px;
-}
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 1920px;
