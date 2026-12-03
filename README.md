@@ -32,9 +32,9 @@
 | :---: | :---: |
 | <img src="./assets/demo-white-violet.gif" alt="极简白紫认知流 4K 实机网页对比" width="100%" /> | <img src="./assets/demo-dark-motion.gif" alt="暗黑舞台实机动效演示" width="100%" /> |
 
-<p align="center">
-  <img src="./assets/demo-photowall-hook.gif" alt="3D 倾斜照片墙黄金开场钩子演示" width="88%" />
-</p>
+| 暗黑 3D 照片墙 · 黄金开场钩子 | 极简白紫 Bento · 高密度开场钩子 |
+| :---: | :---: |
+| <img src="./assets/demo-photowall-hook.gif" alt="暗黑 3D 照片墙黄金开场钩子" width="100%" /> | <img src="./assets/demo-white-violet-hook.gif" alt="极简白紫 Bento 开场钩子" width="100%" /> |
 
 <p align="center">
   👉 前往官网 <b><a href="https://shuzilens.cn/components">shuzilens.cn/components</a></b> 可在线实时播放全部 <b>52 类动效组件</b>、拖动时间轴与实时切换主题
